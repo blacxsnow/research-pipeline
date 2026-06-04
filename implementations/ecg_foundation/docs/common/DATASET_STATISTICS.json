@@ -1,0 +1,110 @@
+{
+  "MITDB": {
+    "n_records": 48,
+    "sampling_rate": 360,
+    "total_duration_s": 86666.7,
+    "total_duration_h": 24.07,
+    "duration_per_record_s": {
+      "mean": 1805.6,
+      "std": 0.0,
+      "min": 1805.6,
+      "max": 1805.6
+    },
+    "n_leads_per_record": {
+      "mean": 2.0,
+      "min": 2,
+      "max": 2
+    },
+    "n_rpeaks_per_record": {
+      "mean": 2291.0,
+      "std": 443.0,
+      "min": 1518,
+      "max": 3363,
+      "total": 219932
+    },
+    "total_beat_labels": 219932,
+    "total_rhythm_labels": 102,
+    "total_diagnoses": 0
+  },
+  "LUDB": {
+    "n_records": 200,
+    "sampling_rate": 500,
+    "total_duration_s": 2000.0,
+    "total_duration_h": 0.56,
+    "duration_per_record_s": {
+      "mean": 10.0,
+      "std": 0.0,
+      "min": 10.0,
+      "max": 10.0
+    },
+    "n_leads_per_record": {
+      "mean": 12.0,
+      "min": 12,
+      "max": 12
+    },
+    "n_rpeaks_per_record": {
+      "mean": 8.0,
+      "std": 2.0,
+      "min": 3,
+      "max": 14,
+      "total": 18718
+    },
+    "total_beat_labels": 0,
+    "total_rhythm_labels": 203,
+    "total_diagnoses": 626
+  },
+  "QTDB": {
+    "n_records": 28,
+    "sampling_rate": 250,
+    "total_duration_s": 25199.9,
+    "total_duration_h": 7.0,
+    "duration_per_record_s": {
+      "mean": 900.0,
+      "std": 0.0,
+      "min": 900.0,
+      "max": 900.0
+    },
+    "n_leads_per_record": {
+      "mean": 2.0,
+      "min": 2,
+      "max": 2
+    },
+    "n_rpeaks_per_record": {
+      "mean": 1084.0,
+      "std": 246.0,
+      "min": 704,
+      "max": 1671,
+      "total": 60690
+    },
+    "total_beat_labels": 60690,
+    "total_rhythm_labels": 0,
+    "total_diagnoses": 0
+  },
+  "INCART": {
+    "n_records": 75,
+    "sampling_rate": 257,
+    "total_duration_s": 135000.0,
+    "total_duration_h": 37.5,
+    "duration_per_record_s": {
+      "mean": 1800.0,
+      "std": 0.0,
+      "min": 1800.0,
+      "max": 1800.0
+    },
+    "n_leads_per_record": {
+      "mean": 12.0,
+      "min": 12,
+      "max": 12
+    },
+    "n_rpeaks_per_record": {
+      "mean": 2345.0,
+      "std": 524.0,
+      "min": 1454,
+      "max": 3911,
+      "total": 2110488
+    },
+    "total_beat_labels": 2110488,
+    "total_rhythm_labels": 0,
+    "total_diagnoses": 41
+  }
+}

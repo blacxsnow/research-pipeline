@@ -1,0 +1,15 @@
+{
+  "passed": {
+    "ptbxl_linear_probe": true,
+    "ptbxl_full_finetune": false,
+    "chapman_linear_probe": true
+  },
+  "metrics": {
+    "ptbxl_linear_probe": 0.8201500852938197,
+    "ptbxl_full_ft_pretrained": 0.8881964465113984,
+    "ptbxl_full_ft_random": 0.8822810948351718,
+    "chapman_linear_probe": 0.9611310511383881
+  },
+  "overall_pass": false,
+  "ssl_train_min": 12.0
+}

@@ -1,0 +1,26 @@
+# dataset_registry.yaml
+# Central registry for all datasets used across the platform.
+# Each dataset gets one entry. New fields should be added to all entries.
+
+datasets:
+  - name: ""
+    version: ""
+    source: ""
+    license: ""
+    modality: ""  # ecg, eeg, imaging, nlp, ehr, signal
+    sample_count: 0
+    subject_count: 0
+    labels: []  # List of label types available
+    audit_status: ""  # not_started, in_progress, complete, waived
+    integration_status: ""  # not_started, in_progress, complete, excluded
+    known_limitations: []
+    fs: 0  # Sampling rate
+    leads: 0
+    duration_seconds: 0
+    patient_ids_available: false
+    longitudinal: false
+    official_splits: false
+    foundation_ssl: false
+    foundation_supervised: false
+    benchmark_only: false
+    archived: false

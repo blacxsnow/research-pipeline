@@ -1,0 +1,17 @@
+# experiment_registry.yaml
+# Central registry for experiment tracking.
+
+experiments:
+  - id: ""
+    title: ""
+    objective: ""
+    status: ""  # planned, in_progress, complete, failed, archived
+    start_date: ""
+    end_date: ""
+    lead: ""
+    dependencies: []
+    evidence:
+      results_file: ""
+      checkpoints: []
+      logs: []
+    decision: ""  # accepted, rejected, inconclusive

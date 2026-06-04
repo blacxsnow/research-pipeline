@@ -1,0 +1,56 @@
+# MIMIC-IV-ECG Database — Dataset Manifest
+# Single source of truth: metadata/dataset_registry.yaml
+
+dataset: mimic_iv_ecg
+full_name: MIMIC-IV-ECG Database
+version: "1.0"
+ingestion_date: 2026-06-03
+ingestion_status: complete
+tier: 1
+role: foundation_pretraining
+foundation_ssl: true
+foundation_supervised: false
+benchmark_only: false
+archived: false
+source_license: "PhysioNet Restricted (NIH Data Use Agreement)"
+physionet_access: credentialed
+citation: "Gow et al., NEJM 2024"
+
+records: 800035
+subjects: 161352
+patient_ids_available: true
+longitudinal: true
+official_splits: false
+leads: [I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6]
+primary_lead: II
+fs: 500
+duration_seconds: 10
+format: WFDB
+
+annotations:
+  r_peaks: false
+  beat_labels: false
+  rhythm_labels: false
+  delineation: false
+  diagnosis: false
+  label_reliability: None
+
+disk_usage: "96G"
+file_count: 1601079
+tree_hash: "47386b7c3c2452ac"
+
+filesystem_path: database/mimic-iv-ecg/
+loader: null
+record_id_prefix: null
+
+governance:
+  source: "https://physionet.org/content/mimiciv-ecg/1.0/"
+  data_use_agreement: required (PhysioNet credentialed user)
+  subject_splitting: mandatory (~5 ECGs/subject, bin-stratified 80/10/10)
+  usage_restrictions: "Unlabeled foundation pretraining only. No diagnosis labels."
+  status: complete
+
+notes: |
+  Largest dataset in inventory (800k records, 96G). 92.3% of FM pretraining corpus.
+  Subject-level splitting is CRITICAL — highest-risk leakage source (~5 ECGs/subject).
+  MIMIC drives all FM decisions going forward.

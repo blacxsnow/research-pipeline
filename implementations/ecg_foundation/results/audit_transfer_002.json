@@ -1,0 +1,311 @@
+{
+  "metadata": {
+    "architecture": "ResNet1D hd32_nb4",
+    "checkpoint": "/home/workspace/nexus/assisted-projects/multi-ecg/checkpoints/rpeak_unified_resnet_random_offset.pt",
+    "thresholds": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "stride": 4,
+    "window": 256,
+    "device": "cuda"
+  },
+  "matrix": {
+    "0.15": {
+      "MITDB": {
+        "f1": 0.9958,
+        "precision": 0.9949,
+        "recall": 0.9967,
+        "tp": 18646,
+        "fp": 96,
+        "fn": 62
+      },
+      "QTDB": {
+        "f1": 0.9363,
+        "precision": 0.8927,
+        "recall": 0.9843,
+        "tp": 16716,
+        "fp": 2009,
+        "fn": 266
+      },
+      "INCART": {
+        "f1": 0.9988,
+        "precision": 0.9984,
+        "recall": 0.9991,
+        "tp": 27966,
+        "fp": 44,
+        "fn": 24
+      },
+      "LUDB": {
+        "f1": 0.897,
+        "precision": 0.8132,
+        "recall": 1.0,
+        "tp": 283,
+        "fp": 65,
+        "fn": 0
+      }
+    },
+    "0.2": {
+      "MITDB": {
+        "f1": 0.996,
+        "precision": 0.9963,
+        "recall": 0.9957,
+        "tp": 18627,
+        "fp": 69,
+        "fn": 81
+      },
+      "QTDB": {
+        "f1": 0.9359,
+        "precision": 0.8929,
+        "recall": 0.9832,
+        "tp": 16696,
+        "fp": 2002,
+        "fn": 286
+      },
+      "INCART": {
+        "f1": 0.9988,
+        "precision": 0.9989,
+        "recall": 0.9987,
+        "tp": 27953,
+        "fp": 30,
+        "fn": 37
+      },
+      "LUDB": {
+        "f1": 0.9042,
+        "precision": 0.8251,
+        "recall": 1.0,
+        "tp": 283,
+        "fp": 60,
+        "fn": 0
+      }
+    },
+    "0.25": {
+      "MITDB": {
+        "f1": 0.9959,
+        "precision": 0.9974,
+        "recall": 0.9945,
+        "tp": 18605,
+        "fp": 49,
+        "fn": 103
+      },
+      "QTDB": {
+        "f1": 0.9349,
+        "precision": 0.8928,
+        "recall": 0.9811,
+        "tp": 16661,
+        "fp": 2000,
+        "fn": 321
+      },
+      "INCART": {
+        "f1": 0.9979,
+        "precision": 0.9993,
+        "recall": 0.9964,
+        "tp": 27889,
+        "fp": 19,
+        "fn": 101
+      },
+      "LUDB": {
+        "f1": 0.9085,
+        "precision": 0.8324,
+        "recall": 1.0,
+        "tp": 283,
+        "fp": 57,
+        "fn": 0
+      }
+    },
+    "0.3": {
+      "MITDB": {
+        "f1": 0.9957,
+        "precision": 0.9981,
+        "recall": 0.9933,
+        "tp": 18583,
+        "fp": 35,
+        "fn": 125
+      },
+      "QTDB": {
+        "f1": 0.9325,
+        "precision": 0.8925,
+        "recall": 0.9764,
+        "tp": 16581,
+        "fp": 1998,
+        "fn": 401
+      },
+      "INCART": {
+        "f1": 0.9938,
+        "precision": 0.9996,
+        "recall": 0.988,
+        "tp": 27655,
+        "fp": 11,
+        "fn": 335
+      },
+      "LUDB": {
+        "f1": 0.9129,
+        "precision": 0.8398,
+        "recall": 1.0,
+        "tp": 283,
+        "fp": 54,
+        "fn": 0
+      }
+    },
+    "0.35": {
+      "MITDB": {
+        "f1": 0.9946,
+        "precision": 0.9987,
+        "recall": 0.9905,
+        "tp": 18531,
+        "fp": 25,
+        "fn": 177
+      },
+      "QTDB": {
+        "f1": 0.9209,
+        "precision": 0.8902,
+        "recall": 0.9538,
+        "tp": 16197,
+        "fp": 1998,
+        "fn": 785
+      },
+      "INCART": {
+        "f1": 0.9808,
+        "precision": 0.9997,
+        "recall": 0.9625,
+        "tp": 26941,
+        "fp": 7,
+        "fn": 1049
+      },
+      "LUDB": {
+        "f1": 0.9144,
+        "precision": 0.8423,
+        "recall": 1.0,
+        "tp": 283,
+        "fp": 53,
+        "fn": 0
+      }
+    },
+    "0.4": {
+      "MITDB": {
+        "f1": 0.9924,
+        "precision": 0.9992,
+        "recall": 0.9857,
+        "tp": 18440,
+        "fp": 15,
+        "fn": 268
+      },
+      "QTDB": {
+        "f1": 0.8582,
+        "precision": 0.8772,
+        "recall": 0.84,
+        "tp": 14265,
+        "fp": 1997,
+        "fn": 2717
+      },
+      "INCART": {
+        "f1": 0.9483,
+        "precision": 0.9999,
+        "recall": 0.9017,
+        "tp": 25239,
+        "fp": 3,
+        "fn": 2751
+      },
+      "LUDB": {
+        "f1": 0.9126,
+        "precision": 0.8418,
+        "recall": 0.9965,
+        "tp": 282,
+        "fp": 53,
+        "fn": 1
+      }
+    },
+    "0.45": {
+      "MITDB": {
+        "f1": 0.9894,
+        "precision": 0.9994,
+        "recall": 0.9796,
+        "tp": 18327,
+        "fp": 11,
+        "fn": 381
+      },
+      "QTDB": {
+        "f1": 0.7346,
+        "precision": 0.8467,
+        "recall": 0.6487,
+        "tp": 11017,
+        "fp": 1995,
+        "fn": 5965
+      },
+      "INCART": {
+        "f1": 0.8786,
+        "precision": 0.9999,
+        "recall": 0.7835,
+        "tp": 21930,
+        "fp": 3,
+        "fn": 6060
+      },
+      "LUDB": {
+        "f1": 0.9038,
+        "precision": 0.8394,
+        "recall": 0.9788,
+        "tp": 277,
+        "fp": 53,
+        "fn": 6
+      }
+    },
+    "0.5": {
+      "MITDB": {
+        "f1": 0.9829,
+        "precision": 0.9994,
+        "recall": 0.9668,
+        "tp": 18087,
+        "fp": 10,
+        "fn": 621
+      },
+      "QTDB": {
+        "f1": 0.6011,
+        "precision": 0.8038,
+        "recall": 0.4801,
+        "tp": 8153,
+        "fp": 1990,
+        "fn": 8829
+      },
+      "INCART": {
+        "f1": 0.7629,
+        "precision": 0.9998,
+        "recall": 0.6167,
+        "tp": 17262,
+        "fp": 3,
+        "fn": 10728
+      },
+      "LUDB": {
+        "f1": 0.8998,
+        "precision": 0.8405,
+        "recall": 0.9682,
+        "tp": 274,
+        "fp": 52,
+        "fn": 9
+      }
+    }
+  },
+  "optimal": {
+    "MITDB": {
+      "threshold": 0.2,
+      "f1": 0.996
+    },
+    "QTDB": {
+      "threshold": 0.15,
+      "f1": 0.9363
+    },
+    "INCART": {
+      "threshold": 0.15,
+      "f1": 0.9988
+    },
+    "LUDB": {
+      "threshold": 0.35,
+      "f1": 0.9144
+    }
+  }
+}

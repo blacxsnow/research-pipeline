@@ -1,0 +1,12 @@
+======================================================================
+AUDIT-DELINEATION-001C: Inter-Expert Agreement Audit
+======================================================================
+  QTDB: 105 records
+
+  Computing aggregate metrics...
+  Saved parquet: results/audit_delineation_001c/inter_expert_pairs.parquet
+
+Results: results/audit_delineation_001c.json
+Report: docs/AUDIT-DELINEATION-001C.md
+
+Total time: 2.8s

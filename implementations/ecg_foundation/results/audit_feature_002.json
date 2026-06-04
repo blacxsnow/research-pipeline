@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "architecture": "ResNet1D hd32_nb4",
+    "checkpoint": "/home/workspace/nexus/assisted-projects/multi-ecg/checkpoints/rpeak_unified_resnet_random_offset.pt",
+    "n_samples_per_class": 1000,
+    "device": "cuda"
+  },
+  "probes": {
+    "probe1_dataset_id_standard": {
+      "accuracy_mean": 0.7134,
+      "accuracy_std": 0.1485,
+      "per_fold": [
+        0.8788,
+        0.8669,
+        0.7369,
+        0.5519,
+        0.5325
+      ],
+      "n_samples": 8000,
+      "n_classes": 4,
+      "pca_var_explained": 0.8952
+    },
+    "probe2_dataset_id_record_whitened": {
+      "accuracy_mean": 0.7649,
+      "accuracy_std": 0.1385,
+      "per_fold": [
+        0.9244,
+        0.9106,
+        0.7731,
+        0.6081,
+        0.6081
+      ],
+      "n_samples": 8000,
+      "n_classes": 4,
+      "pca_var_explained": 0.9171
+    },
+    "probe3_sampling_rate": {
+      "accuracy_mean": 0.7134,
+      "accuracy_std": 0.1485,
+      "per_fold": [
+        0.8788,
+        0.8669,
+        0.7369,
+        0.5519,
+        0.5325
+      ],
+      "n_samples": 8000,
+      "n_classes": 4,
+      "pca_var_explained": 0.8952
+    },
+    "probe4_rpeak_presence": {
+      "accuracy_mean": 0.5825,
+      "accuracy_std": 0.1057,
+      "per_fold": [
+        0.4919,
+        0.5606,
+        0.6731,
+        0.7325,
+        0.4544
+      ],
+      "n_samples": 8000,
+      "n_classes": 2,
+      "pca_var_explained": 0.8952
+    },
+    "probe5_lead_family": {
+      "accuracy_mean": 0.804,
+      "accuracy_std": 0.0946,
+      "per_fold": [
+        0.84,
+        0.83,
+        0.62,
+        0.8375,
+        0.8925
+      ],
+      "n_samples": 2000,
+      "n_classes": 2,
+      "pca_var_explained": 0.9048
+    }
+  },
+  "analysis": {
+    "random_baseline_4class": 0.25,
+    "probe1_leakage": true,
+    "record_whitening_delta": 0.0515,
+    "record_whitening_interpretation": "mixed"
+  }
+}

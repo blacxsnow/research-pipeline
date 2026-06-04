@@ -1,0 +1,207 @@
+{
+  "dataset": "unified_isp",
+  "lead": "ii",
+  "n_records": 780,
+  "n_train": 546,
+  "n_val": 117,
+  "n_test": 117,
+  "n_train_windows": 8065,
+  "n_val_windows": 1597,
+  "n_test_windows": 1608,
+  "best_epoch": 2,
+  "best_val_loss": 0.1895,
+  "hidden_dim": 16,
+  "n_blocks": 2,
+  "test_loss": 0.1948,
+  "test_avg_mae_ms": 96.83,
+  "test_mae": {
+    "p_onset": {
+      "mae_samples": 62.53,
+      "mae_ms": 199.11,
+      "n_peaks": 650
+    },
+    "p_peak": {
+      "mae_samples": 34.92,
+      "mae_ms": 117.34,
+      "n_peaks": 666
+    },
+    "p_offset": {
+      "mae_samples": 12.36,
+      "mae_ms": 30.58,
+      "n_peaks": 692
+    },
+    "qrs_onset": {
+      "mae_samples": 11.61,
+      "mae_ms": 16.06,
+      "n_peaks": 1581
+    },
+    "r_peak_signed": {
+      "mae_samples": 5.38,
+      "mae_ms": 19.05,
+      "n_peaks": 888
+    },
+    "qrs_offset": {
+      "mae_samples": 19.75,
+      "mae_ms": 36.87,
+      "n_peaks": 1595
+    },
+    "t_onset": {
+      "mae_samples": 61.9,
+      "mae_ms": 113.77,
+      "n_peaks": 897
+    },
+    "t_peak": {
+      "mae_samples": 46.17,
+      "mae_ms": 163.4,
+      "n_peaks": 796
+    },
+    "t_offset": {
+      "mae_samples": 84.93,
+      "mae_ms": 323.96,
+      "n_peaks": 378
+    },
+    "r_peak_abs": {
+      "mae_samples": 23.78,
+      "mae_ms": 23.78,
+      "n_peaks": 720
+    },
+    "r_peak": {
+      "mae_ms": 21.17,
+      "mae_samples": 13.62,
+      "n_peaks": 1608
+    }
+  },
+  "_multi_task_rpeak": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3655,
+      "val_loss": 0.2347,
+      "val_mae": {
+        "p_onset": {
+          "mae_samples": 179.35,
+          "mae_ms": 618.29,
+          "n_peaks": 724
+        },
+        "p_peak": {
+          "mae_samples": 38.36,
+          "mae_ms": 142.73,
+          "n_peaks": 724
+        },
+        "p_offset": {
+          "mae_samples": 18.48,
+          "mae_ms": 69.1,
+          "n_peaks": 726
+        },
+        "qrs_onset": {
+          "mae_samples": 25.37,
+          "mae_ms": 40.36,
+          "n_peaks": 1568
+        },
+        "r_peak_signed": {
+          "mae_samples": 5.44,
+          "mae_ms": 20.08,
+          "n_peaks": 785
+        },
+        "qrs_offset": {
+          "mae_samples": 20.33,
+          "mae_ms": 41.02,
+          "n_peaks": 1577
+        },
+        "t_onset": {
+          "mae_samples": 49.13,
+          "mae_ms": 79.31,
+          "n_peaks": 838
+        },
+        "t_peak": {
+          "mae_samples": 80.45,
+          "mae_ms": 269.9,
+          "n_peaks": 762
+        },
+        "t_offset": {
+          "mae_samples": 189.75,
+          "mae_ms": 743.67,
+          "n_peaks": 338
+        },
+        "r_peak_abs": {
+          "mae_samples": 27.32,
+          "mae_ms": 27.32,
+          "n_peaks": 812
+        }
+      },
+      "elapsed_s": 6.3
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2115,
+      "val_loss": 0.1895,
+      "val_mae": {
+        "p_onset": {
+          "mae_samples": 45.54,
+          "mae_ms": 159.05,
+          "n_peaks": 724
+        },
+        "p_peak": {
+          "mae_samples": 26.02,
+          "mae_ms": 97.53,
+          "n_peaks": 724
+        },
+        "p_offset": {
+          "mae_samples": 6.15,
+          "mae_ms": 20.65,
+          "n_peaks": 726
+        },
+        "qrs_onset": {
+          "mae_samples": 11.6,
+          "mae_ms": 16.43,
+          "n_peaks": 1568
+        },
+        "r_peak_signed": {
+          "mae_samples": 6.59,
+          "mae_ms": 24.94,
+          "n_peaks": 785
+        },
+        "qrs_offset": {
+          "mae_samples": 10.66,
+          "mae_ms": 15.69,
+          "n_peaks": 1577
+        },
+        "t_onset": {
+          "mae_samples": 41.33,
+          "mae_ms": 73.87,
+          "n_peaks": 838
+        },
+        "t_peak": {
+          "mae_samples": 34.06,
+          "mae_ms": 114.27,
+          "n_peaks": 762
+        },
+        "t_offset": {
+          "mae_samples": 58.45,
+          "mae_ms": 211.19,
+          "n_peaks": 338
+        },
+        "r_peak_abs": {
+          "mae_samples": 18.35,
+          "mae_ms": 18.35,
+          "n_peaks": 812
+        }
+      },
+      "elapsed_s": 5.9
+    }
+  ],
+  "_metadata": {
+    "elapsed_seconds": 47.0,
+    "seed": 42,
+    "device": "cuda",
+    "n_params": 67210,
+    "target_sigma_ms": 20.0,
+    "target_radius_ms": 60.0,
+    "init_from": null,
+    "landmark_weights": null,
+    "isp_split": "experimental",
+    "freeze_encoder": false,
+    "cv_fold": null,
+    "cv_total": null
+  }
+}

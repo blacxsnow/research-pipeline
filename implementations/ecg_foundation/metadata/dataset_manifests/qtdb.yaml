@@ -1,0 +1,60 @@
+# QT Database — Dataset Manifest
+# Single source of truth: metadata/dataset_registry.yaml
+
+dataset: qtdb
+full_name: QT Database
+version: "1.0.0"
+ingestion_date: 2026-06-03
+ingestion_status: complete
+tier: 2
+role: delineation_benchmark
+foundation_ssl: false
+foundation_supervised: false
+benchmark_only: true
+archived: false
+source_license: "PhysioNet Restricted (original: multiple sources including MIT-BIH, European ST-T)"
+physionet_access: credentialed
+citation: "PhysioNet"
+
+records: 105
+patients: null
+patient_ids_available: partial
+longitudinal: false
+official_splits: false
+leads: [MLII, V1, V2, V5]
+primary_lead: MLII
+fs: 250
+duration_seconds: 900
+format: WFDB
+
+annotations:
+  delineation:
+    available: true
+    type: P/QRS/T wave boundaries (9 landmarks, 2 experts)
+    reliability: gold (expert)
+    notes: "Only 28/105 recs have .atr beat annotations. All 105 have .man for QRS positions."
+  beat_labels:
+    available: true
+    reliability: gold
+  r_peaks:
+    available: true
+    convention: signed
+    source: ".man files (all 105 recs)"
+
+disk_usage: "86M"
+file_count: 1133
+tree_hash: "a9756312c7828098"
+
+filesystem_path: database/qtdb/
+loader: src/data/datasets/qtdb_loader.py
+record_id_prefix: null
+
+governance:
+  source: "https://physionet.org/content/qtdb/1.0.0/"
+  data_use_agreement: required (PhysioNet credentialed user)
+  usage_restrictions: "Delineation benchmark only. Not for FM pretraining."
+
+notes: |
+  Secondary delineation benchmark. 15-minute recordings.
+  Only 28/105 have beat annotations (.atr). All have QRS positions (.man).
+  Must upsample from 250 Hz to 500 Hz canonical for FM pipeline.

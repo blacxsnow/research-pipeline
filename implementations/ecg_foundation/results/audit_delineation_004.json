@@ -1,0 +1,747 @@
+{
+  "n_records": 105,
+  "total_atr_r_peaks": 86686,
+  "total_q1c_delineated": 3528,
+  "overall_coverage_pct": 4.07,
+  "per_record": [
+    {
+      "record_id": "sel100",
+      "n_atr_r_peaks": 1134,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.65,
+      "gap": 1104
+    },
+    {
+      "record_id": "sel102",
+      "n_atr_r_peaks": 1088,
+      "n_q1c_delineated": 85,
+      "coverage_pct": 7.81,
+      "gap": 1003
+    },
+    {
+      "record_id": "sel103",
+      "n_atr_r_peaks": 1048,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.86,
+      "gap": 1018
+    },
+    {
+      "record_id": "sel104",
+      "n_atr_r_peaks": 803,
+      "n_q1c_delineated": 77,
+      "coverage_pct": 9.59,
+      "gap": 726
+    },
+    {
+      "record_id": "sel114",
+      "n_atr_r_peaks": 862,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 5.8,
+      "gap": 812
+    },
+    {
+      "record_id": "sel116",
+      "n_atr_r_peaks": 1185,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 4.22,
+      "gap": 1135
+    },
+    {
+      "record_id": "sel117",
+      "n_atr_r_peaks": 766,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.92,
+      "gap": 736
+    },
+    {
+      "record_id": "sel123",
+      "n_atr_r_peaks": 756,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.97,
+      "gap": 726
+    },
+    {
+      "record_id": "sel14046",
+      "n_atr_r_peaks": 1260,
+      "n_q1c_delineated": 31,
+      "coverage_pct": 2.46,
+      "gap": 1229
+    },
+    {
+      "record_id": "sel14157",
+      "n_atr_r_peaks": 1081,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.78,
+      "gap": 1051
+    },
+    {
+      "record_id": "sel14172",
+      "n_atr_r_peaks": 663,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 7.54,
+      "gap": 613
+    },
+    {
+      "record_id": "sel15814",
+      "n_atr_r_peaks": 1036,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.9,
+      "gap": 1006
+    },
+    {
+      "record_id": "sel16265",
+      "n_atr_r_peaks": 1031,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.91,
+      "gap": 1001
+    },
+    {
+      "record_id": "sel16272",
+      "n_atr_r_peaks": 851,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.53,
+      "gap": 821
+    },
+    {
+      "record_id": "sel16273",
+      "n_atr_r_peaks": 1112,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.7,
+      "gap": 1082
+    },
+    {
+      "record_id": "sel16420",
+      "n_atr_r_peaks": 1063,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.82,
+      "gap": 1033
+    },
+    {
+      "record_id": "sel16483",
+      "n_atr_r_peaks": 1087,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.76,
+      "gap": 1057
+    },
+    {
+      "record_id": "sel16539",
+      "n_atr_r_peaks": 922,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.25,
+      "gap": 892
+    },
+    {
+      "record_id": "sel16773",
+      "n_atr_r_peaks": 1008,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.98,
+      "gap": 978
+    },
+    {
+      "record_id": "sel16786",
+      "n_atr_r_peaks": 925,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.24,
+      "gap": 895
+    },
+    {
+      "record_id": "sel16795",
+      "n_atr_r_peaks": 761,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.94,
+      "gap": 731
+    },
+    {
+      "record_id": "sel17152",
+      "n_atr_r_peaks": 1628,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 1.84,
+      "gap": 1598
+    },
+    {
+      "record_id": "sel17453",
+      "n_atr_r_peaks": 1047,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.87,
+      "gap": 1017
+    },
+    {
+      "record_id": "sel213",
+      "n_atr_r_peaks": 1642,
+      "n_q1c_delineated": 71,
+      "coverage_pct": 4.32,
+      "gap": 1571
+    },
+    {
+      "record_id": "sel221",
+      "n_atr_r_peaks": 1247,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.41,
+      "gap": 1217
+    },
+    {
+      "record_id": "sel223",
+      "n_atr_r_peaks": 1309,
+      "n_q1c_delineated": 31,
+      "coverage_pct": 2.37,
+      "gap": 1278
+    },
+    {
+      "record_id": "sel230",
+      "n_atr_r_peaks": 1077,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 4.64,
+      "gap": 1027
+    },
+    {
+      "record_id": "sel231",
+      "n_atr_r_peaks": 732,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 6.83,
+      "gap": 682
+    },
+    {
+      "record_id": "sel232",
+      "n_atr_r_peaks": 865,
+      "n_q1c_delineated": 0,
+      "coverage_pct": 0.0,
+      "gap": 865
+    },
+    {
+      "record_id": "sel233",
+      "n_atr_r_peaks": 1533,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 1.96,
+      "gap": 1503
+    },
+    {
+      "record_id": "sel30",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel301",
+      "n_atr_r_peaks": 1351,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.22,
+      "gap": 1321
+    },
+    {
+      "record_id": "sel302",
+      "n_atr_r_peaks": 1500,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.0,
+      "gap": 1470
+    },
+    {
+      "record_id": "sel306",
+      "n_atr_r_peaks": 1040,
+      "n_q1c_delineated": 36,
+      "coverage_pct": 3.46,
+      "gap": 1004
+    },
+    {
+      "record_id": "sel307",
+      "n_atr_r_peaks": 853,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.52,
+      "gap": 823
+    },
+    {
+      "record_id": "sel308",
+      "n_atr_r_peaks": 1294,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 3.86,
+      "gap": 1244
+    },
+    {
+      "record_id": "sel31",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel310",
+      "n_atr_r_peaks": 2012,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 1.49,
+      "gap": 1982
+    },
+    {
+      "record_id": "sel32",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel33",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel34",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel35",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 31,
+      "coverage_pct": 0.0,
+      "gap": -31
+    },
+    {
+      "record_id": "sel36",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 1,
+      "coverage_pct": 0.0,
+      "gap": -1
+    },
+    {
+      "record_id": "sel37",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 24,
+      "coverage_pct": 0.0,
+      "gap": -24
+    },
+    {
+      "record_id": "sel38",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel39",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel40",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel41",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel42",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel43",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel44",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 22,
+      "coverage_pct": 0.0,
+      "gap": -22
+    },
+    {
+      "record_id": "sel45",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel46",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel47",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel48",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel49",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel50",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 31,
+      "coverage_pct": 0.0,
+      "gap": -31
+    },
+    {
+      "record_id": "sel51",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel52",
+      "n_atr_r_peaks": 0,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 0.0,
+      "gap": -30
+    },
+    {
+      "record_id": "sel803",
+      "n_atr_r_peaks": 1026,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.92,
+      "gap": 996
+    },
+    {
+      "record_id": "sel808",
+      "n_atr_r_peaks": 903,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.32,
+      "gap": 873
+    },
+    {
+      "record_id": "sel811",
+      "n_atr_r_peaks": 704,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 4.26,
+      "gap": 674
+    },
+    {
+      "record_id": "sel820",
+      "n_atr_r_peaks": 1159,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.59,
+      "gap": 1129
+    },
+    {
+      "record_id": "sel821",
+      "n_atr_r_peaks": 1556,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 1.93,
+      "gap": 1526
+    },
+    {
+      "record_id": "sel840",
+      "n_atr_r_peaks": 1180,
+      "n_q1c_delineated": 70,
+      "coverage_pct": 5.93,
+      "gap": 1110
+    },
+    {
+      "record_id": "sel847",
+      "n_atr_r_peaks": 801,
+      "n_q1c_delineated": 33,
+      "coverage_pct": 4.12,
+      "gap": 768
+    },
+    {
+      "record_id": "sel853",
+      "n_atr_r_peaks": 1111,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.7,
+      "gap": 1081
+    },
+    {
+      "record_id": "sel871",
+      "n_atr_r_peaks": 917,
+      "n_q1c_delineated": 70,
+      "coverage_pct": 7.63,
+      "gap": 847
+    },
+    {
+      "record_id": "sel872",
+      "n_atr_r_peaks": 990,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.03,
+      "gap": 960
+    },
+    {
+      "record_id": "sel873",
+      "n_atr_r_peaks": 859,
+      "n_q1c_delineated": 33,
+      "coverage_pct": 3.84,
+      "gap": 826
+    },
+    {
+      "record_id": "sel883",
+      "n_atr_r_peaks": 892,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.36,
+      "gap": 862
+    },
+    {
+      "record_id": "sel891",
+      "n_atr_r_peaks": 1267,
+      "n_q1c_delineated": 71,
+      "coverage_pct": 5.6,
+      "gap": 1196
+    },
+    {
+      "record_id": "sele0104",
+      "n_atr_r_peaks": 804,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.73,
+      "gap": 774
+    },
+    {
+      "record_id": "sele0106",
+      "n_atr_r_peaks": 896,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.35,
+      "gap": 866
+    },
+    {
+      "record_id": "sele0107",
+      "n_atr_r_peaks": 812,
+      "n_q1c_delineated": 34,
+      "coverage_pct": 4.19,
+      "gap": 778
+    },
+    {
+      "record_id": "sele0110",
+      "n_atr_r_peaks": 872,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.44,
+      "gap": 842
+    },
+    {
+      "record_id": "sele0111",
+      "n_atr_r_peaks": 907,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.31,
+      "gap": 877
+    },
+    {
+      "record_id": "sele0112",
+      "n_atr_r_peaks": 684,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 7.31,
+      "gap": 634
+    },
+    {
+      "record_id": "sele0114",
+      "n_atr_r_peaks": 699,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 4.29,
+      "gap": 669
+    },
+    {
+      "record_id": "sele0116",
+      "n_atr_r_peaks": 558,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 5.38,
+      "gap": 528
+    },
+    {
+      "record_id": "sele0121",
+      "n_atr_r_peaks": 1436,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.09,
+      "gap": 1406
+    },
+    {
+      "record_id": "sele0122",
+      "n_atr_r_peaks": 1415,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.12,
+      "gap": 1385
+    },
+    {
+      "record_id": "sele0124",
+      "n_atr_r_peaks": 1121,
+      "n_q1c_delineated": 50,
+      "coverage_pct": 4.46,
+      "gap": 1071
+    },
+    {
+      "record_id": "sele0126",
+      "n_atr_r_peaks": 945,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.17,
+      "gap": 915
+    },
+    {
+      "record_id": "sele0129",
+      "n_atr_r_peaks": 671,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 4.47,
+      "gap": 641
+    },
+    {
+      "record_id": "sele0133",
+      "n_atr_r_peaks": 840,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.57,
+      "gap": 810
+    },
+    {
+      "record_id": "sele0136",
+      "n_atr_r_peaks": 809,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.71,
+      "gap": 779
+    },
+    {
+      "record_id": "sele0166",
+      "n_atr_r_peaks": 813,
+      "n_q1c_delineated": 36,
+      "coverage_pct": 4.43,
+      "gap": 777
+    },
+    {
+      "record_id": "sele0170",
+      "n_atr_r_peaks": 897,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.34,
+      "gap": 867
+    },
+    {
+      "record_id": "sele0203",
+      "n_atr_r_peaks": 1246,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.41,
+      "gap": 1216
+    },
+    {
+      "record_id": "sele0210",
+      "n_atr_r_peaks": 1063,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.82,
+      "gap": 1033
+    },
+    {
+      "record_id": "sele0211",
+      "n_atr_r_peaks": 1575,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 1.9,
+      "gap": 1545
+    },
+    {
+      "record_id": "sele0303",
+      "n_atr_r_peaks": 1045,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.87,
+      "gap": 1015
+    },
+    {
+      "record_id": "sele0405",
+      "n_atr_r_peaks": 1216,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.47,
+      "gap": 1186
+    },
+    {
+      "record_id": "sele0406",
+      "n_atr_r_peaks": 959,
+      "n_q1c_delineated": 31,
+      "coverage_pct": 3.23,
+      "gap": 928
+    },
+    {
+      "record_id": "sele0409",
+      "n_atr_r_peaks": 1737,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 1.73,
+      "gap": 1707
+    },
+    {
+      "record_id": "sele0411",
+      "n_atr_r_peaks": 1202,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.5,
+      "gap": 1172
+    },
+    {
+      "record_id": "sele0509",
+      "n_atr_r_peaks": 1028,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.92,
+      "gap": 998
+    },
+    {
+      "record_id": "sele0603",
+      "n_atr_r_peaks": 870,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.45,
+      "gap": 840
+    },
+    {
+      "record_id": "sele0604",
+      "n_atr_r_peaks": 1031,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.91,
+      "gap": 1001
+    },
+    {
+      "record_id": "sele0606",
+      "n_atr_r_peaks": 1442,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.08,
+      "gap": 1412
+    },
+    {
+      "record_id": "sele0607",
+      "n_atr_r_peaks": 1184,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.53,
+      "gap": 1154
+    },
+    {
+      "record_id": "sele0609",
+      "n_atr_r_peaks": 1127,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.66,
+      "gap": 1097
+    },
+    {
+      "record_id": "sele0612",
+      "n_atr_r_peaks": 751,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 3.99,
+      "gap": 721
+    },
+    {
+      "record_id": "sele0704",
+      "n_atr_r_peaks": 1094,
+      "n_q1c_delineated": 30,
+      "coverage_pct": 2.74,
+      "gap": 1064
+    }
+  ],
+  "_metadata": {
+    "elapsed_seconds": 0.7,
+    "seed": 42
+  }
+}

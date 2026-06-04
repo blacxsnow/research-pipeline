@@ -1,0 +1,11 @@
+{
+  "dataset": "LUDB",
+  "checkpoint": "/home/workspace/nexus/assisted-projects/multi-ecg/checkpoints/rpeak_ludb_resnet_random_offset.pt",
+  "best_val_f1": 0.9387755102040817,
+  "best_epoch": 30,
+  "test_f1": 0.8555623463771937,
+  "test_precision": 0.7535344041922991,
+  "test_recall": 0.9958333333333333,
+  "threshold": 0.4,
+  "window": 256
+}

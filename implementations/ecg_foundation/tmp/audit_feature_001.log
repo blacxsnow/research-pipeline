@@ -1,0 +1,77 @@
+======================================================================
+AUDIT-FEATURE-001: Embedding Visualization + Dataset-ID Probe
+======================================================================
+
+── Loading model ──
+  Checkpoint: /home/workspace/nexus/assisted-projects/multi-ecg/checkpoints/rpeak_unified_resnet_random_offset.pt
+  Device: cuda
+
+── Sampling windows ──
+
+  MITDB...
+Unmapped rhythm annotation '(NOD' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(IVR' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(NOD' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(VFL' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(IVR' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(NOD' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(AB' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(PREX' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(SBR' (not in MITDB_RHYTHM ontology)
+    Test records: 8
+    Positive windows: 1000, Negative windows: 1000
+    Embedding shape: (1000, 1024)
+
+  QTDB...
+    Test records: 17
+    Positive windows: 1000, Negative windows: 1000
+    Embedding shape: (1000, 1024)
+
+  INCART...
+    Test records: 12
+    Positive windows: 1000, Negative windows: 1000
+    Embedding shape: (1000, 1024)
+
+  LUDB...
+Unmapped rhythm 'Aberrant conduction' in record 109
+    Test records: 30
+    Positive windows: 1000, Negative windows: 1000
+    Embedding shape: (1000, 1024)
+
+  Total embeddings: (8000, 1024)
+
+── PCA Analysis ──
+  50-component variance explained: 0.884
+  2-component variance explained: 0.363
+  Saved: pca_by_dataset.png
+  Saved: pca_by_class.png
+
+── UMAP Analysis ──
+/home/raptor/.miniconda/envs/medresearch/lib/python3.11/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+  UMAP shape: (8000, 2)
+  Saved: umap_by_dataset.png
+  Saved: umap_by_class.png
+
+── Silhouette Score ──
+  Silhouette (dataset): 0.0028
+  Silhouette (class):   0.1964
+
+── Dataset-ID Probe (Logistic Regression) ──
+  5-fold CV accuracy: 0.6741 ± 0.1580
+  Per-fold: ['0.8569', '0.8394', '0.6831', '0.4831', '0.5081']
+  Random baseline: 0.2500
+
+  Results: /home/workspace/nexus/assisted-projects/multi-ecg/results/audit_feature_001/probe_results.json
+
+  Total time: 1.1 min
+
+======================================================================
+SUMMARY
+======================================================================
+  PCA 2-var explained:   0.363
+  PCA 50-var explained:  0.884
+  Silhouette (dataset):  0.0028
+  Silhouette (class):    0.1964
+  Dataset probe accuracy: 0.6741 (baseline=0.2500)
+  Leakage detected:      True

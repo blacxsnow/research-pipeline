@@ -1,0 +1,53 @@
+# China Physiological Signal Challenge 2020 — Dataset Manifest
+# Single source of truth: metadata/dataset_registry.yaml
+
+dataset: cpsc2020
+full_name: China Physiological Signal Challenge 2020
+version: "multi-source"
+ingestion_date: 2026-06-03
+ingestion_status: complete
+tier: 3
+role: arrhythmia_benchmark
+foundation_ssl: false
+foundation_supervised: false
+benchmark_only: true
+archived: false
+source_license: "Challenge-specific (PhysioNet mirror — see sub-sources for original licenses)"
+physionet_access: credentialed
+citation: "PhysioNet/CinC Challenge 2020"
+
+records: 43101
+patients: varies (multi-source)
+patient_ids_available: varies
+longitudinal: unknown
+official_splits: false
+leads: varies by sub-source
+primary_lead: null
+fs: varies by sub-source
+duration_seconds: varies
+format: multi-source (WFDB / .mat)
+
+annotations:
+  diagnosis:
+    available: true
+    type: varies by sub-source
+    reliability: varies
+
+disk_usage: "11G"
+file_count: 86388
+tree_hash: "d61c0efc54240d04"
+
+filesystem_path: database/cpsc2020/
+loader: null
+record_id_prefix: null
+
+governance:
+  source: "https://physionet.org/content/challenge-2020/1.0.2/"
+  data_use_agreement: required (PhysioNet credentialed user)
+  usage_restrictions: "Arrhythmia benchmark. Not for FM pretraining."
+
+notes: |
+  Wrapper dataset containing 6 sub-sources (cpsc_2018, cpsc_2018_extra,
+  georgia, ptb, ptb-xl, st_petersburg_incart).
+  Heterogeneous format, sampling rates, leads, and annotation types.
+  NOT a foundation corpus. Full inventory deferred to loader build.

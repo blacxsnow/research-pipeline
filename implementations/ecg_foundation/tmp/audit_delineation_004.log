@@ -1,0 +1,9 @@
+======================================================================
+AUDIT-DELINEATION-004: QTDB Delineation Density Audit
+======================================================================
+  QTDB: 105 records
+
+Results: results/audit_delineation_004.json
+Report: docs/AUDIT-DELINEATION-004.md
+
+Total time: 0.7s

@@ -1,0 +1,15 @@
+# model_registry.yaml
+# Central registry for all models developed on the platform.
+
+models:
+  - name: ""
+    version: ""
+    architecture: ""
+    parameter_count: 0
+    training_objective: ""
+    training_datasets: []
+    evaluation_datasets: []
+    model_card: ""  # Path to model card
+    checkpoint: ""  # Path to checkpoint
+    status: ""  # development, validated, externally_validated, production, deprecated
+    experiment_id: ""

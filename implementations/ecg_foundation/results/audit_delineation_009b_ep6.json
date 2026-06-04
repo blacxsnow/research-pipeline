@@ -1,0 +1,15 @@
+{
+  "epoch": 6,
+  "test_loss": 0.1193,
+  "test_mae": {
+    "p_onset": 96.81,
+    "p_peak": 85.38,
+    "p_offset": 22.6,
+    "qrs_onset": 12.86,
+    "r_peak": 15.71,
+    "qrs_offset": 15.32,
+    "t_onset": 99.62,
+    "t_peak": 28.28,
+    "t_offset": 47.22
+  }
+}

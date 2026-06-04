@@ -1,0 +1,58 @@
+# PTB-XL ECG Database — Dataset Manifest
+# Single source of truth: metadata/dataset_registry.yaml
+
+dataset: ptbxl
+full_name: PTB-XL ECG Database
+version: "1.0.3"
+ingestion_date: 2026-06-03
+ingestion_status: complete
+tier: 1
+role: primary_supervised_benchmark
+foundation_ssl: false
+foundation_supervised: true
+benchmark_only: false
+archived: false
+source_license: "PhysioNet Restricted (original: CC-BY 4.0 from Wagner et al.)"
+physionet_access: credentialed
+citation: "Wagner et al., Scientific Data 2020"
+
+records: 21837
+patients: 18885
+patient_ids_available: true
+longitudinal: limited
+official_splits: true
+strat_folds: 10
+leads: [I, II, III, AVR, AVL, AVF, V1, V2, V3, V4, V5, V6]
+primary_lead: II
+fs_hr: 500
+fs_lr: 100
+duration_seconds: 10
+format: WFDB + CSV
+
+annotations:
+  diagnosis:
+    available: true
+    type: SCP-ECG codes (71 codes)
+    reliability: gold (cardiologist)
+  rhythm:
+    available: true
+    type: categorical
+    reliability: silver
+
+disk_usage: "3.2G"
+file_count: 87204
+tree_hash: "371deb98433bf46e"
+
+filesystem_path: database/ptbxl/
+loader: src/data/datasets/ptbxl_loader.py
+record_id_prefix: null
+
+governance:
+  source: "https://physionet.org/content/ptb-xl/1.0.3/"
+  data_use_agreement: required (PhysioNet credentialed user)
+  patient_disjoint_splits: true (official 10-fold is patient-disjoint)
+  usage_restrictions: "Diagnosis benchmarking. Use _hr (500 Hz) for FM eval."
+
+notes: |
+  Primary supervised benchmark. Cleanest label infrastructure.
+  Use _hr (500 Hz) exclusively for FM training; _lr (100 Hz) is convenience only.

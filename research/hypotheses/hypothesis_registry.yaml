@@ -1,0 +1,15 @@
+# hypothesis_registry.yaml
+
+hypotheses:
+  - id: "HYP-001"
+    title: ""
+    status: ""  # proposed, in_validation, supported, rejected, superseded
+    question: ""
+    hypothesis: ""
+    proposed_date: ""
+    resolved_date: ""
+    supporting_evidence: []
+    conflicting_evidence: []
+    validation_criteria: []
+    related_experiments: []
+    resolution: ""

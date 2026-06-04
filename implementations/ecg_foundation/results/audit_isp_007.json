@@ -1,0 +1,26 @@
+{
+  "n_records": 475,
+  "n_errors": 0,
+  "r_peak": {
+    "total_beats": 5105,
+    "negative_deflection": 1240,
+    "negative_pct": 24.3,
+    "s_dominant": 2347,
+    "r_dominant": 2758,
+    "records_with_negative_rpeak": 319
+  },
+  "t_peak": {
+    "total_beats": 5948,
+    "negative_deflection": 564,
+    "negative_pct": 9.5,
+    "biphasic": 1581,
+    "biphasic_pct": 26.6,
+    "records_with_negative_tpeak": 121
+  },
+  "p_peak": {
+    "total_beats": 5650,
+    "negative_deflection": 1597,
+    "negative_pct": 28.3
+  },
+  "conclusion": "SIGN_MISMATCH"
+}

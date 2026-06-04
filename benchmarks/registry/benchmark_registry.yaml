@@ -1,0 +1,11 @@
+# benchmark_registry.yaml
+# Central registry for benchmark definitions.
+
+benchmarks:
+  - name: ""
+    modality: ""
+    description: ""
+    metrics: []
+    evaluation_procedure: ""  # Path to protocol
+    acceptance_criteria: {}
+    leaderboard: ""  # Path to leaderboard

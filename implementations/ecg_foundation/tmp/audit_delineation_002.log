@@ -1,0 +1,15 @@
+======================================================================
+AUDIT-DELINEATION-002: Physiological Ordering Audit
+======================================================================
+
+── QTDB ──
+  QTDB: 105 records
+
+── LUDB ──
+  LUDB: 200 records
+Unmapped rhythm 'Aberrant conduction' in record 109
+
+Results: results/audit_delineation_002.json
+Report: docs/AUDIT-DELINEATION-002.md
+
+Total time: 7.4s

@@ -1,0 +1,61 @@
+# ISP Delineation Dataset — Dataset Manifest
+# Single source of truth: metadata/dataset_registry.yaml
+
+dataset: isp
+full_name: ISP Delineation Dataset
+version: "1.0.0"
+ingestion_date: 2026-06-03
+ingestion_status: complete
+tier: 4
+role: delineation_supplement
+foundation_ssl: false
+foundation_supervised: false
+benchmark_only: false
+status: excluded_fm_v1
+source_license: "PhysioNet Restricted (derived from PhysioNet ISP data)"
+physionet_access: credentialed
+citation: "Goldberger et al., Circulation 2000"
+
+records: 475
+patients: 475
+patient_ids_available: false
+longitudinal: false
+official_splits: true
+leads: [i, ii, iii, avr, avl, avf, v1, v2, v3, v4, v5, v6]
+primary_lead: ii
+fs: 1000
+duration_seconds: 10
+format: WFDB
+
+annotations:
+  delineation:
+    available: true
+    type: P/QRS/T wave boundaries (9 landmarks)
+    reliability: gold (derived peaks)
+  r_peaks:
+    available: true
+    convention: abs  # NOT signed — critical difference from LUDB/QTDB/MITDB/INCART
+    reliability: gold (derived peaks)
+
+disk_usage: "58M"
+file_count: 952
+tree_hash: "281cefc50e6ae74a"
+
+filesystem_path: database/isp_delineation_dataset/
+loader: src/data/datasets/isp_loader.py
+loader_signed: src/data/datasets/isp_signed_loader.py
+record_id_prefix: isp_
+
+governance:
+  source: "PhysioNet (via ISP extraction pipeline)"
+  data_use_agreement: required (PhysioNet credentialed user)
+  status_reason: >
+    Excluded from FM-v1. Foundation utility reduced to Low-Medium after
+    investigation. 46.5% of R-peaks differ between abs/signed convention
+    (52ms mean delta). May be useful for future multi-lead SSL or lead
+    reconstruction, but not suitable for FM-v1.
+
+notes: |
+  Excluded from FM-v1. ABS convention R-peaks conflict with all other datasets.
+  Must downsample from 1000 Hz to 500 Hz canonical.
+  Future potential: multi-lead SSL, lead reconstruction, 12-lead representation learning.

@@ -1,0 +1,92 @@
+======================================================================
+AUDIT-TRANSFER-002: Threshold Sweep
+======================================================================
+  Model: /home/workspace/nexus/assisted-projects/multi-ecg/checkpoints/rpeak_unified_resnet_random_offset.pt
+  Thresholds: [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5]
+
+── Loading test splits ──
+Unmapped rhythm annotation '(NOD' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(IVR' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(NOD' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(VFL' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(IVR' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(NOD' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(AB' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(PREX' (not in MITDB_RHYTHM ontology)
+Unmapped rhythm annotation '(SBR' (not in MITDB_RHYTHM ontology)
+  MITDB: 8 test records
+  QTDB: 17 test records
+  INCART: 12 test records
+Unmapped rhythm 'Aberrant conduction' in record 109
+  LUDB: 30 test records
+
+── Threshold Sweep ──
+
+  Threshold=0.15
+    MITDB: F1=0.9958 P=0.9949 R=0.9967
+    QTDB: F1=0.9363 P=0.8927 R=0.9843
+    INCART: F1=0.9988 P=0.9984 R=0.9991
+    LUDB: F1=0.8970 P=0.8132 R=1.0000
+
+  Threshold=0.20
+    MITDB: F1=0.9960 P=0.9963 R=0.9957
+    QTDB: F1=0.9359 P=0.8929 R=0.9832
+    INCART: F1=0.9988 P=0.9989 R=0.9987
+    LUDB: F1=0.9042 P=0.8251 R=1.0000
+
+  Threshold=0.25
+    MITDB: F1=0.9959 P=0.9974 R=0.9945
+    QTDB: F1=0.9349 P=0.8928 R=0.9811
+    INCART: F1=0.9979 P=0.9993 R=0.9964
+    LUDB: F1=0.9085 P=0.8324 R=1.0000
+
+  Threshold=0.30
+    MITDB: F1=0.9957 P=0.9981 R=0.9933
+    QTDB: F1=0.9325 P=0.8925 R=0.9764
+    INCART: F1=0.9938 P=0.9996 R=0.9880
+    LUDB: F1=0.9129 P=0.8398 R=1.0000
+
+  Threshold=0.35
+    MITDB: F1=0.9946 P=0.9987 R=0.9905
+    QTDB: F1=0.9209 P=0.8902 R=0.9538
+    INCART: F1=0.9808 P=0.9997 R=0.9625
+    LUDB: F1=0.9144 P=0.8423 R=1.0000
+
+  Threshold=0.40
+    MITDB: F1=0.9924 P=0.9992 R=0.9857
+    QTDB: F1=0.8582 P=0.8772 R=0.8400
+    INCART: F1=0.9483 P=0.9999 R=0.9017
+    LUDB: F1=0.9126 P=0.8418 R=0.9965
+
+  Threshold=0.45
+    MITDB: F1=0.9894 P=0.9994 R=0.9796
+    QTDB: F1=0.7346 P=0.8467 R=0.6487
+    INCART: F1=0.8786 P=0.9999 R=0.7835
+    LUDB: F1=0.9038 P=0.8394 R=0.9788
+
+  Threshold=0.50
+    MITDB: F1=0.9829 P=0.9994 R=0.9668
+    QTDB: F1=0.6011 P=0.8038 R=0.4801
+    INCART: F1=0.7629 P=0.9998 R=0.6167
+    LUDB: F1=0.8998 P=0.8405 R=0.9682
+
+── Optimal Thresholds ──
+  MITDB: best threshold=0.20 (F1=0.9960)
+  QTDB: best threshold=0.15 (F1=0.9363)
+  INCART: best threshold=0.15 (F1=0.9988)
+  LUDB: best threshold=0.35 (F1=0.9144)
+
+======================================================================
+ Thresh | MITDB F1 |  QTDB F1 | INCART F1 |  LUDB F1 |  Mean F1
+---------------------------------------------------------------
+   0.15 |   0.9958 |   0.9363 |    0.9988 |   0.8970 |   0.9570
+   0.20 |   0.9960 |   0.9359 |    0.9988 |   0.9042 |   0.9587
+   0.25 |   0.9959 |   0.9349 |    0.9979 |   0.9085 |   0.9593
+   0.30 |   0.9957 |   0.9325 |    0.9938 |   0.9129 |   0.9587
+   0.35 |   0.9946 |   0.9209 |    0.9808 |   0.9144 |   0.9527
+   0.40 |   0.9924 |   0.8582 |    0.9483 |   0.9126 |   0.9279
+   0.45 |   0.9894 |   0.7346 |    0.8786 |   0.9038 |   0.8766
+   0.50 |   0.9829 |   0.6011 |    0.7629 |   0.8998 |   0.8117
+
+  Results: /home/workspace/nexus/assisted-projects/multi-ecg/results/audit_transfer_002.json
+  Total time: 36.8 min

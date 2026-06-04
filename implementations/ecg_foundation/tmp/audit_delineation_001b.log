@@ -1,0 +1,15 @@
+======================================================================
+AUDIT-DELINEATION-001B: Annotation Coverage Audit
+======================================================================
+
+── QTDB ──
+  QTDB: 105 records
+
+── LUDB ──
+  LUDB: 200 records
+Unmapped rhythm 'Aberrant conduction' in record 109
+
+Results: results/audit_delineation_001b.json
+Report: docs/AUDIT-DELINEATION-001B.md
+
+Total time: 6.9s

@@ -1,0 +1,90 @@
+# dataset_roles.yaml — Authoritative Dataset Roles for Corpus Construction
+# Purpose: Single source of truth for what role each dataset plays in
+#          the foundation-model pipeline. Prevents accidental mixing of
+#          incompatible annotation ontologies during training.
+# Version: 1.0.0
+# Last updated: 2026-06-03
+
+datasets:
+  mimic_iv_ecg:
+    role: ssl_pretraining
+    supervision_type: none
+    tier: 1
+    notes: "Primary SSL corpus. 800k ECGs, no annotations. Use for masked modeling, contrastive learning, lead reconstruction."
+
+  ptbxl:
+    role: diagnosis_evaluation
+    supervision_type: diagnosis
+    tier: 1
+    notes: "Primary supervised benchmark. SCP-ECG diagnosis. Do NOT mix with Chapman for training (ontology conflict). Use official 10-fold CV."
+
+  chapman:
+    role: rhythm_evaluation
+    supervision_type: rhythm
+    tier: 1
+    notes: "Secondary supervised benchmark. SNOMED-CT rhythm. Do NOT mix with PTB-XL for training. Train and evaluate independently."
+
+  ludb:
+    role: delineation_evaluation
+    supervision_type: delineation
+    tier: 2
+    notes: "Primary delineation benchmark. 9 landmarks, signed R-peak. 500 Hz native."
+
+  qtdb:
+    role: delineation_evaluation
+    supervision_type: delineation
+    tier: 2
+    notes: "Secondary delineation benchmark. t_onset missing. Sparse annotations (~30 beats). Signed R-peak. Must upsample to 500 Hz."
+
+  mitdb:
+    role: beat_evaluation
+    supervision_type: beat
+    tier: 2
+    notes: "External beat benchmark. AHA7 mapping (16→7). Signed R-peak. De facto standard."
+
+  incart:
+    role: beat_evaluation
+    supervision_type: beat
+    tier: 2
+    notes: "External beat benchmark. AHA7 mapping (8→7, R→N conflates RBBB). 12-lead complement to MITDB."
+
+  ptb:
+    role: diagnosis_evaluation
+    supervision_type: diagnosis
+    tier: 3
+    notes: "Binary MI diagnosis. 549 records. Low-medium FM utility. Not suitable for FM pretraining."
+
+  cpsc2020:
+    role: arrhythmia_evaluation
+    supervision_type: heterogeneous
+    tier: 3
+    notes: "Arrhythmia benchmark wrapper (6 sub-sources). Not analyzed at sub-source level. Deferred."
+
+  but_pdb:
+    role: morphology_research
+    supervision_type: morphology
+    tier: 3
+    notes: "P-wave specific. 50 records. Exploratory. Not integrated."
+
+  isp:
+    role: excluded_fm_v1
+    supervision_type: delineation
+    tier: 4
+    notes: "Excluded from FM-v1. ABS vs signed R-peak conflict (46.5% beats differ, Δ=52ms). Future potential: multi-lead SSL, lead reconstruction."
+
+# Supervision Regimes (grouped by training compatibility)
+regimes:
+  ssl_pretraining:
+    datasets: [mimic_iv_ecg]
+    compatible: true
+    notes: "Pure waveform. No labels needed. No conflicts."
+
+  structured_supervised:
+    datasets: [ptbxl, chapman]
+    compatible: false
+    notes: "Diagnosis/rhythm. Ontology conflicts prevent joint training. Train and evaluate separately."
+
+  morphology_benchmark:
+    datasets: [ludb, qtdb, mitdb, incart]
+    compatible: true
+    notes: "Can be used together with careful handling (multi-task R-peak routing, QTDB masking)."

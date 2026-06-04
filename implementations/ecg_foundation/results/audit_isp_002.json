@@ -1,0 +1,67 @@
+{
+  "n_records_total": 475,
+  "n_loaded": 475,
+  "n_failed": 0,
+  "errors": [],
+  "coverage": {
+    "p_onset": {
+      "present": 5653,
+      "total": 6889,
+      "coverage_pct": 82.1
+    },
+    "p_peak": {
+      "present": 5650,
+      "total": 6889,
+      "coverage_pct": 82.0
+    },
+    "p_offset": {
+      "present": 5653,
+      "total": 6889,
+      "coverage_pct": 82.1
+    },
+    "qrs_onset": {
+      "present": 5105,
+      "total": 6889,
+      "coverage_pct": 74.1
+    },
+    "r_peak": {
+      "present": 5105,
+      "total": 6889,
+      "coverage_pct": 74.1
+    },
+    "qrs_offset": {
+      "present": 5105,
+      "total": 6889,
+      "coverage_pct": 74.1
+    },
+    "t_onset": {
+      "present": 5948,
+      "total": 6889,
+      "coverage_pct": 86.3
+    },
+    "t_peak": {
+      "present": 5948,
+      "total": 6889,
+      "coverage_pct": 86.3
+    },
+    "t_offset": {
+      "present": 5948,
+      "total": 6889,
+      "coverage_pct": 86.3
+    }
+  },
+  "monotonicity_violations": 0,
+  "monotonicity_violations_sample": [],
+  "beats_per_record": {
+    "min": 7,
+    "max": 46,
+    "mean": 14.5
+  },
+  "full_coverage_records": 422,
+  "_provenance": {
+    "audit": "AUDIT-ISP-002",
+    "description": "ISP Loader Validation & Coverage Audit",
+    "author": "opencode",
+    "date": "2026-06-02"
+  }
+}

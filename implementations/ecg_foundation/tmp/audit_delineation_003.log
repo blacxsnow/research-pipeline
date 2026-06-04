@@ -1,0 +1,15 @@
+======================================================================
+AUDIT-DELINEATION-003: Cross-Lead Consistency Audit (LUDB)
+======================================================================
+  LUDB: 200 records
+  1: 12 leads
+  2: 12 leads
+  3: 12 leads
+  4: 12 leads
+  5: 12 leads
+Unmapped rhythm 'Aberrant conduction' in record 109
+
+Results: results/audit_delineation_003.json
+Report: docs/AUDIT-DELINEATION-003.md
+
+Total time: 6.8s

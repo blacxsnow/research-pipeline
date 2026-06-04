@@ -1,0 +1,6 @@
+a15506ecea820cc91786227d741450f73ba5327e98adb199d74541d5c9f72fee  chapman_splits.csv
+9e22d620fcb89ba31eed44e878911a9bc8794b6c4e55dd27583cacf4f34bba46  mimic_iv_ecg_splits.csv
+e358f9ac90155bce138073ff25d3f174133db75302257b276125b71b369a0713  ptbxl_splits.csv
+
+# Generated: 2026-06-03
+# Run: sha256sum foundation_corpus/splits/*.csv

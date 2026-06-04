@@ -1,0 +1,76 @@
+{
+  "n_records": {
+    "train": 403,
+    "test": 72,
+    "total": 475
+  },
+  "wfdb_files": {
+    "train": 403,
+    "test": 72,
+    "total": 475
+  },
+  "sampling_rate_hz": [
+    1000
+  ],
+  "lead_count": [
+    12
+  ],
+  "lead_names": [
+    "i",
+    "ii",
+    "iii",
+    "avr",
+    "avl",
+    "avf",
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6"
+  ],
+  "duration_s": {
+    "min": 10.0,
+    "max": 10.0,
+    "mean": 10.0
+  },
+  "total_annotations": 16706,
+  "wave_types": {
+    "0": {
+      "count": 5105,
+      "records": 363
+    },
+    "1": {
+      "count": 5948,
+      "records": 403
+    },
+    "2": {
+      "count": 5653,
+      "records": 392
+    }
+  },
+  "single_wave_type_records": {
+    "1": 11
+  },
+  "demographics": {
+    "age_min": 18,
+    "age_max": 91,
+    "age_mean": 55.8,
+    "sex_counts": {
+      "female": 295,
+      "male": 180
+    }
+  },
+  "annotation_density_pct": 0.35,
+  "annotations_per_record": {
+    "mean": 35.2,
+    "min": 8,
+    "max": 58
+  },
+  "_provenance": {
+    "audit": "AUDIT-ISP-001",
+    "description": "Dataset Inventory \u2014 ISP ECG Delineation Dataset",
+    "author": "opencode",
+    "date": "2026-06-02"
+  }
+}

@@ -1,0 +1,250 @@
+======================================================================
+AUDIT-TRANSFER-001: Cross-Dataset Generalization Matrix
+======================================================================
+Device: cuda
+
+============================================================
+Loading model trained on MITDB
+============================================================
+
+  [1/16] MITDB → MITDB (test_split, 8 records)...
+    F1=0.9686 TP=17767 FP=1107 FN=44 [8 records]
+
+  [2/16] MITDB → QTDB (all_records, 105 records)...
+    ... 20/105 records done
+    WARN: sel30 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel30.atr'
+    WARN: sel31 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel31.atr'
+    WARN: sel32 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel32.atr'
+    WARN: sel33 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel33.atr'
+    WARN: sel34 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel34.atr'
+    WARN: sel35 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel35.atr'
+    WARN: sel36 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel36.atr'
+    WARN: sel37 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel37.atr'
+    WARN: sel38 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel38.atr'
+    WARN: sel39 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel39.atr'
+    WARN: sel40 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel40.atr'
+    WARN: sel41 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel41.atr'
+    WARN: sel42 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel42.atr'
+    WARN: sel43 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel43.atr'
+    WARN: sel44 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel44.atr'
+    WARN: sel45 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel45.atr'
+    WARN: sel46 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel46.atr'
+    WARN: sel47 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel47.atr'
+    WARN: sel48 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel48.atr'
+    WARN: sel49 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel49.atr'
+    WARN: sel50 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel50.atr'
+    WARN: sel51 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel51.atr'
+    WARN: sel52 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel52.atr'
+    ... 60/105 records done
+    ... 80/105 records done
+    ... 100/105 records done
+    F1=0.9528 TP=80286 FP=6082 FN=1873 [82 records, 23 failed]
+
+  [3/16] MITDB → INCART (all_records, 75 records)...
+    ... 20/75 records done
+    ... 40/75 records done
+    ... 60/75 records done
+    F1=0.9041 TP=145407 FP=20645 FN=10213 [75 records]
+
+  [4/16] MITDB → LUDB (all_records, 200 records)...
+    ... 20/200 records done
+    ... 40/200 records done
+    ... 60/200 records done
+    ... 80/200 records done
+    ... 100/200 records done
+    ... 120/200 records done
+    ... 140/200 records done
+    ... 160/200 records done
+    ... 180/200 records done
+    ... 200/200 records done
+    F1=0.8774 TP=1810 FP=485 FN=21 [200 records]
+
+  MITDB done in 1114s
+
+============================================================
+Loading model trained on QTDB
+============================================================
+
+  [5/16] QTDB → MITDB (all_records, 48 records)...
+    ... 20/48 records done
+    ... 40/48 records done
+    F1=0.9137 TP=90498 FP=14185 FN=2912 [48 records]
+
+  [6/16] QTDB → QTDB (test_split, 17 records)...
+    WARN: sel36 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel36.atr'
+    WARN: sel40 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel40.atr'
+    WARN: sel44 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel44.atr'
+    WARN: sel50 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel50.atr'
+    F1=0.9944 TP=14607 FP=150 FN=15 [13 records, 4 failed]
+
+  [7/16] QTDB → INCART (all_records, 75 records)...
+    ... 20/75 records done
+    ... 40/75 records done
+    ... 60/75 records done
+    F1=0.9050 TP=144458 FP=19158 FN=11162 [75 records]
+
+  [8/16] QTDB → LUDB (all_records, 200 records)...
+    ... 20/200 records done
+    ... 40/200 records done
+    ... 60/200 records done
+    ... 80/200 records done
+    ... 100/200 records done
+    ... 120/200 records done
+    ... 140/200 records done
+    ... 160/200 records done
+    ... 180/200 records done
+    ... 200/200 records done
+    F1=0.8738 TP=1675 FP=328 FN=156 [200 records]
+
+  QTDB done in 861s
+
+============================================================
+Loading model trained on INCART
+============================================================
+
+  [9/16] INCART → MITDB (all_records, 48 records)...
+    ... 20/48 records done
+    ... 40/48 records done
+    F1=0.9229 TP=92078 FP=14042 FN=1332 [48 records]
+
+  [10/16] INCART → QTDB (all_records, 105 records)...
+    ... 20/105 records done
+    WARN: sel30 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel30.atr'
+    WARN: sel31 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel31.atr'
+    WARN: sel32 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel32.atr'
+    WARN: sel33 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel33.atr'
+    WARN: sel34 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel34.atr'
+    WARN: sel35 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel35.atr'
+    WARN: sel36 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel36.atr'
+    WARN: sel37 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel37.atr'
+    WARN: sel38 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel38.atr'
+    WARN: sel39 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel39.atr'
+    WARN: sel40 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel40.atr'
+    WARN: sel41 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel41.atr'
+    WARN: sel42 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel42.atr'
+    WARN: sel43 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel43.atr'
+    WARN: sel44 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel44.atr'
+    WARN: sel45 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel45.atr'
+    WARN: sel46 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel46.atr'
+    WARN: sel47 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel47.atr'
+    WARN: sel48 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel48.atr'
+    WARN: sel49 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel49.atr'
+    WARN: sel50 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel50.atr'
+    WARN: sel51 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel51.atr'
+    WARN: sel52 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel52.atr'
+    ... 60/105 records done
+    ... 80/105 records done
+    ... 100/105 records done
+    F1=0.9588 TP=80927 FP=5720 FN=1232 [82 records, 23 failed]
+
+  [11/16] INCART → INCART (test_split, 12 records)...
+    F1=0.9617 TP=27086 FP=2110 FN=48 [12 records]
+
+  [12/16] INCART → LUDB (all_records, 200 records)...
+    ... 20/200 records done
+    ... 40/200 records done
+    ... 60/200 records done
+    ... 80/200 records done
+    ... 100/200 records done
+    ... 120/200 records done
+    ... 140/200 records done
+    ... 160/200 records done
+    ... 180/200 records done
+    ... 200/200 records done
+    F1=0.8870 TP=1739 FP=351 FN=92 [200 records]
+
+  INCART done in 703s
+
+============================================================
+Loading model trained on LUDB
+============================================================
+
+  [13/16] LUDB → MITDB (all_records, 48 records)...
+    ... 20/48 records done
+    ... 40/48 records done
+    F1=0.9238 TP=92852 FP=14769 FN=558 [48 records]
+
+  [14/16] LUDB → QTDB (all_records, 105 records)...
+    ... 20/105 records done
+    WARN: sel30 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel30.atr'
+    WARN: sel31 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel31.atr'
+    WARN: sel32 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel32.atr'
+    WARN: sel33 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel33.atr'
+    WARN: sel34 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel34.atr'
+    WARN: sel35 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel35.atr'
+    WARN: sel36 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel36.atr'
+    WARN: sel37 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel37.atr'
+    WARN: sel38 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel38.atr'
+    WARN: sel39 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel39.atr'
+    WARN: sel40 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel40.atr'
+    WARN: sel41 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel41.atr'
+    WARN: sel42 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel42.atr'
+    WARN: sel43 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel43.atr'
+    WARN: sel44 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel44.atr'
+    WARN: sel45 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel45.atr'
+    WARN: sel46 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel46.atr'
+    WARN: sel47 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel47.atr'
+    WARN: sel48 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel48.atr'
+    WARN: sel49 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel49.atr'
+    WARN: sel50 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel50.atr'
+    WARN: sel51 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel51.atr'
+    WARN: sel52 failed: [Errno 2] No such file or directory: '/home/workspace/nexus/assisted-projects/multi-ecg/database/qtdb/sel52.atr'
+    ... 60/105 records done
+    ... 80/105 records done
+    ... 100/105 records done
+    F1=0.9507 TP=79822 FP=5948 FN=2337 [82 records, 23 failed]
+
+  [15/16] LUDB → INCART (all_records, 75 records)...
+    ... 20/75 records done
+    ... 40/75 records done
+    ... 60/75 records done
+    F1=0.9114 TP=146990 FP=19934 FN=8630 [75 records]
+
+  [16/16] LUDB → LUDB (test_split, 30 records)...
+    ... 20/30 records done
+    F1=0.9010 TP=273 FP=50 FN=10 [30 records]
+
+  LUDB done in 1089s
+
+============================================================
+Computing Transfer Ratios
+
+============================================================
+Asymmetry Analysis
+  MITDB→QTDB: 0.9528  |  QTDB→MITDB: 0.9137  |  asym: +0.0391
+  MITDB→INCART: 0.9041  |  INCART→MITDB: 0.9229  |  asym: -0.0189
+  MITDB→LUDB: 0.8774  |  LUDB→MITDB: 0.9238  |  asym: -0.0464
+  QTDB→INCART: 0.9050  |  INCART→QTDB: 0.9588  |  asym: -0.0538
+  QTDB→LUDB: 0.8738  |  LUDB→QTDB: 0.9507  |  asym: -0.0769
+  INCART→LUDB: 0.8870  |  LUDB→INCART: 0.9114  |  asym: -0.0244
+
+Saved: /home/workspace/nexus/assisted-projects/multi-ecg/results/transfer_matrix.json
+Saved: /home/workspace/nexus/assisted-projects/multi-ecg/results/transfer_per_record.csv
+Saved: /home/workspace/nexus/assisted-projects/multi-ecg/results/transfer_matrix.csv
+
+Generating heatmap...
+Saved: /home/workspace/nexus/assisted-projects/multi-ecg/results/transfer_heatmap.png
+
+======================================================================
+TRANSFER MATRIX (F1 Aggregate)
+======================================================================
+   Train |     Test |       F1 |     Prec |      Rec |     TP |     FP |     FN |    N |    Ratio
+-------------------------------------------------------------------------------------------------
+   MITDB |    MITDB |   0.9686 |   0.9413 |   0.9975 |  17767 |   1107 |     44 |    8 |   1.0000
+   MITDB |     QTDB |   0.9528 |   0.9296 |   0.9772 |  80286 |   6082 |   1873 |   82 |   0.9837
+   MITDB |   INCART |   0.9041 |   0.8757 |   0.9344 | 145407 |  20645 |  10213 |   75 |   0.9334
+   MITDB |     LUDB |   0.8774 |   0.7887 |   0.9885 |   1810 |    485 |     21 |  200 |   0.9058
+    QTDB |    MITDB |   0.9137 |   0.8645 |   0.9688 |  90498 |  14185 |   2912 |   48 |   0.9189
+    QTDB |     QTDB |   0.9944 |   0.9898 |   0.9990 |  14607 |    150 |     15 |   13 |   1.0000
+    QTDB |   INCART |   0.9050 |   0.8829 |   0.9283 | 144458 |  19158 |  11162 |   75 |   0.9101
+    QTDB |     LUDB |   0.8738 |   0.8362 |   0.9148 |   1675 |    328 |    156 |  200 |   0.8787
+  INCART |    MITDB |   0.9229 |   0.8677 |   0.9857 |  92078 |  14042 |   1332 |   48 |   0.9597
+  INCART |     QTDB |   0.9588 |   0.9340 |   0.9850 |  80927 |   5720 |   1232 |   82 |   0.9970
+  INCART |   INCART |   0.9617 |   0.9277 |   0.9982 |  27086 |   2110 |     48 |   12 |   1.0000
+  INCART |     LUDB |   0.8870 |   0.8321 |   0.9498 |   1739 |    351 |     92 |  200 |   0.9224
+    LUDB |    MITDB |   0.9238 |   0.8628 |   0.9940 |  92852 |  14769 |    558 |   48 |   1.0253
+    LUDB |     QTDB |   0.9507 |   0.9307 |   0.9716 |  79822 |   5948 |   2337 |   82 |   1.0551
+    LUDB |   INCART |   0.9114 |   0.8806 |   0.9445 | 146990 |  19934 |   8630 |   75 |   1.0116
+    LUDB |     LUDB |   0.9010 |   0.8452 |   0.9647 |    273 |     50 |     10 |   30 |   1.0000
+
+Done in 63.1 min.

@@ -1,0 +1,28 @@
+corpus_version: 1.0.0
+created: '2026-06-03'
+canonical_sampling_rate: 500
+total_subjects: 225373
+total_records: 866986
+datasets:
+  mimic_iv_ecg:
+    role: ssl_pretraining
+    records: 800035
+    subjects: 161352
+    split_method: bin_stratified_80_10_10
+    ecg_bins:
+      1: 57344
+      2: 29218
+      3: 17415
+      4: 11251
+      5: 8067
+  ptbxl:
+    role: diagnosis_evaluation
+    records: 21799
+    subjects: 18869
+    split_method: official_10fold_1_8_9_10
+  chapman:
+    role: rhythm_evaluation
+    records: 45152
+    subjects: 45152
+    split_method: random_80_10_10
+hard_acceptance: No subject appears in more than one split -- PASS

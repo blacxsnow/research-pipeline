@@ -1,0 +1,26 @@
+# dataset_versions.yaml
+
+datasets:
+  - id: ""
+    name: ""
+    versions:
+      - version: ""
+        date_acquired: ""
+        source: ""
+        integrity:
+          file_count: 0
+          total_size_gb: 0
+          tree_hash: ""
+        splits:
+          train:
+            subjects: 0
+            records: 0
+            split_hash: ""
+          val:
+            subjects: 0
+            records: 0
+            split_hash: ""
+          test:
+            subjects: 0
+            records: 0
+            split_hash: ""

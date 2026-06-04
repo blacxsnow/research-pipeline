@@ -1,0 +1,50 @@
+======================================================================
+DELINEATION TRAINING: LUDB
+======================================================================
+
+── Loading records ──
+2026-06-02 10:58:30,821 Unmapped rhythm 'Aberrant conduction' in record 109
+  Loaded 200 records
+  Train: 140, Val: 30, Test: 30
+
+── Building datasets ──
+2026-06-02 10:58:32,841 DelineationDataset: 1265 windows from 140 records
+2026-06-02 10:58:32,843 DelineationDataset: 288 windows from 30 records
+2026-06-02 10:58:32,845 DelineationDataset: 278 windows from 30 records
+  Train: 1265 windows
+  Val: 288 windows
+  Test: 278 windows
+
+── Model ──
+  Parameters: 166,889
+
+── Training (40 epochs, early stop 10) ──
+  Epoch  1/40: train=0.5344 val=0.4709 mae=[qrs_onset:305.6ms | r_peak:21.8ms | t_peak:29.1ms] *
+  Epoch  2/40: train=0.2710 val=0.2519 mae=[qrs_onset:25.7ms | r_peak:23.1ms | t_peak:45.2ms]
+  Epoch  3/40: train=0.1884 val=0.1702 mae=[qrs_onset:21.4ms | r_peak:21.4ms | t_peak:19.9ms]
+  Epoch  4/40: train=0.1542 val=0.1397 mae=[qrs_onset:15.8ms | r_peak:18.0ms | t_peak:18.1ms]
+  Epoch  5/40: train=0.1388 val=0.1331 mae=[qrs_onset:15.1ms | r_peak:14.9ms | t_peak:17.6ms]
+  Epoch  6/40: train=0.1308 val=0.1216 mae=[qrs_onset:13.2ms | r_peak:14.0ms | t_peak:17.4ms]
+  Epoch  7/40: train=0.1253 val=0.1209 mae=[qrs_onset:14.2ms | r_peak:21.5ms | t_peak:18.1ms]
+  Epoch  8/40: train=0.1228 val=0.1189 mae=[qrs_onset:13.9ms | r_peak:37.9ms | t_peak:134.7ms]
+  Epoch  9/40: train=0.1192 val=0.1174 mae=[qrs_onset:17.5ms | r_peak:45.4ms | t_peak:51.2ms]
+  Epoch 10/40: train=0.1175 val=0.1147 mae=[qrs_onset:14.0ms | r_peak:19.2ms | t_peak:437.3ms]
+  Epoch 11/40: train=0.1150 val=0.1136 mae=[qrs_onset:13.0ms | r_peak:14.9ms | t_peak:126.9ms]
+  Early stop at epoch 11
+
+── Test Evaluation (best epoch 1) ──
+  Test loss: 0.4735
+  Test avg MAE: 58.11ms
+    p_onset     :  25.50ms (6.4 samples) n=189 FAIL
+    p_peak      :  51.92ms (13.0 samples) n=198 FAIL
+    p_offset    : 100.85ms (25.2 samples) n=198 FAIL
+    qrs_onset   : 117.25ms (29.3 samples) n=269 FAIL
+    r_peak      :  21.77ms (5.4 samples) n=278 FAIL
+    qrs_offset  :  61.35ms (15.3 samples) n=269 FAIL
+    t_onset     :  41.60ms (10.4 samples) n=233 FAIL
+    t_peak      :  36.11ms (9.0 samples) n=71 FAIL
+    t_offset    :  66.67ms (16.7 samples) n=3 FAIL
+
+Results: results/audit_train_delineation_001.json
+Checkpoint: checkpoints/delineation_ludb_ii.pt
+Total time: 19.8s

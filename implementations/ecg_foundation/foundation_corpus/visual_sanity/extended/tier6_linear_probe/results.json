@@ -1,0 +1,10 @@
+{
+  "ptbxl_linear_probe": 0.8344852085604388,
+  "chapman_linear_probe": 0.8884291126474775,
+  "ptbxl_vs_fm009": 0.0142852085604388,
+  "chapman_vs_random": 0.3540291126474775,
+  "fm009_reference": {
+    "ptbxl_lp": 0.8202,
+    "chapman_lp": 0.5344
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "avg": {
+    "mse_masked": 0.6766006946563721,
+    "mse_unmasked": 0.46923932433128357,
+    "corr_masked": 0.4579273450749085,
+    "corr_unmasked": 0.7451192627104545
+  },
+  "checks": {
+    "masked_mse < 1.0": true,
+    "masked_corr > 0.4": true,
+    "unmasked_mse < 0.5": true,
+    "unmasked_corr > 0.7": true
+  },
+  "overall_pass": true
+}

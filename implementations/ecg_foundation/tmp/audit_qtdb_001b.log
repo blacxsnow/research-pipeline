@@ -1,0 +1,30 @@
+======================================================================
+AUDIT-QTDB-001B: Visual Inspection
+======================================================================
+
+── sel40 ──
+  SKIP: not in test split
+
+── sel48 ──
+  SKIP: not in test split
+
+── sel49 ──
+  GT: 30 peaks, Pred: 833 peaks
+  TP=30 FP=803 FN=0 F1=0.0695 P=0.0360 R=1.0000
+  Saved: sel49.html
+
+── sele0110 ──
+  SKIP: not in test split
+
+── sele0114 ──
+  SKIP: not in test split
+
+── sele0136 ──
+  SKIP: not in test split
+
+======================================================================
+FINDINGS SUMMARY
+======================================================================
+  sel49: GT=30 Pred=833 TP=30 FP=803 FN=0 F1=0.0695 (.man)
+
+  Findings: /home/workspace/nexus/assisted-projects/multi-ecg/results/audit_qtdb_001/findings.json

@@ -1,0 +1,423 @@
+# annotation_registry.yaml — Global Annotation Convention Taxonomy
+# Deliverable: FM-005 (Annotation Convention Audit)
+# Purpose: Machine-readable inventory of all annotation conventions across 11 datasets.
+#          Incompatible definitions are documented per annotation type to prevent
+#          contamination during training.
+#
+# Schema per annotation type:
+#   task:              What supervision task this enables
+#   label_name:        Canonical name in the codebase
+#   definition:        What the label represents
+#   granularity:       Per-beat | Per-record | Per-interval | Continuous
+#   supervision_level: Gold | Silver | Weak | Derived | None
+#   supervision_type:  none | delineation | beat | rhythm | diagnosis | morphology | heterogeneous
+#   quality:           Expert | Clinical | Derived | Machine | Unknown
+#   ontology:          Controlled vocabulary or standard
+#   conflicts:         Known incompatibilities with other datasets
+#   notes:         Additional context
+
+version: 1.0.0
+last_updated: 2026-06-03
+
+annotation_types:
+  delineation:
+    description: "P-wave, QRS, and T-wave boundaries (onset, peak, offset)"
+    landmark_set: [p_onset, p_peak, p_offset, qrs_onset, r_peak, qrs_offset, t_onset, t_peak, t_offset]
+
+  r_peaks:
+    description: "R-peak locations in sample indices"
+
+  beat_labels:
+    description: "Per-beat classification (normal vs arrhythmia types)"
+
+  rhythm:
+    description: "Global rhythm classification for the recording"
+
+  diagnosis:
+    description: "Diagnosis labels for the recording"
+
+datasets:
+  mimic_iv_ecg:
+    supervision_type: none
+    delineation: null
+    r_peaks: null
+    beat_labels: null
+    rhythm: null
+    diagnosis: null
+    notes: "Unlabeled. SSL-only pretraining. No annotations available."
+
+  ptbxl:
+    supervision_type: diagnosis
+    delineation: null
+    r_peaks: null
+    beat_labels: null
+    rhythm:
+      task: rhythm_classification
+      label_name: diagnosis.codes (filtered via RHYTHM_CODES)
+      definition: "Rhythm type, derived from SCP-ECG diagnosis codes. Subset of the full SCP ontology."
+      granularity: per_record
+      supervision_level: Silver
+      quality: Clinical
+      ontology: "SCP-ECG rhythm subset (6 codes: SR, AFIB, STACH, SARRH, SBRAD, AFLT). Mapped to LUDB_RHYTHM ontology strings for consistency."
+      conflicts:
+        - "SCP codes mix rhythm and diagnosis in same dict; rhythm extraction depends on RHYTHM_CODES filter list"
+        - "Only 6 of 71 SCP codes are classified as rhythm; remaining are diagnosis or indeterminate"
+      notes: "Rhythm is not a separate annotation field — it is derived by filtering diagnosis codes against a known rhythm code list."
+    diagnosis:
+      task: multilabel_diagnosis_classification
+      label_name: diagnosis (DiagnosisLabels dataclass)
+      definition: "SCP-ECG standard diagnosis codes with 0-100 certainty values. Multilabel — one record can have multiple codes."
+      granularity: per_record
+      supervision_level: Gold
+      quality: Expert (cardiologist)
+      ontology: "SCP-ECG (71 codes). source_system='SCP'."
+      conflicts:
+        - "SCP codes are not directly compatible with Chapman SNOMED-CT or PTB binary MI"
+        - "No normalized_codes mapping exists yet — cross-dataset diagnosis eval requires ontology mapping"
+      notes: "Primary supervised benchmark. Cleanest label infrastructure. 10-fold patient-disjoint CV."
+
+  chapman:
+    supervision_type: rhythm
+    delineation: null
+    r_peaks: null
+    beat_labels: null
+    rhythm:
+      task: rhythm_classification
+      label_name: diagnosis.codes (subset of SNOMED rhythm codes)
+      definition: "Rhythm type from SNOMED-CT subset. 11 rhythm codes identified from 52 total SNOMED codes."
+      granularity: per_record
+      supervision_level: Gold
+      quality: Clinical
+      ontology: "SNOMED-CT rhythm subset (11 codes: SR, AFIB, AF, ST, SB, SVT, AT, AVNRT, AVRT, SA, SAAWR). source_system='CHAPMAN_SNOMED'."
+      conflicts:
+        - "SNOMED rhythm codes do not directly map to SCP rhythm codes (PTB-XL) or LUDB_RHYTHM or MITDB_RHYTHM"
+        - "Rhythm is derived from diagnosis codes, not a separate field — same extraction pattern as PTB-XL but different ontology"
+      notes: "Rhythm codes are a subset of diagnosis codes from the same Dx: line in .hea files."
+    diagnosis:
+      task: multilabel_diagnosis_classification
+      label_name: diagnosis (DiagnosisLabels dataclass)
+      definition: "SNOMED-CT acronym codes with binary (1.0) presence. Multilabel."
+      granularity: per_record
+      supervision_level: Gold
+      quality: Clinical
+      ontology: "SNOMED-CT acronym (52 codes: 1AVB, LBBB, MI, AFIB, ...). source_system='CHAPMAN_SNOMED'."
+      conflicts:
+        - "SNOMED-CT does not directly map to SCP-ECG (PTB-XL) or binary MI (PTB)"
+        - "Same ontology used for rhythm and diagnosis — no separation"
+      notes: "Secondary supervised benchmark. Rhythm-focused complement to PTB-XL."
+
+  ludb:
+    supervision_type: delineation
+    delineation:
+      task: delineation (wave boundary regression)
+      label_name: delineation (Delineation dataclass)
+      definition: "P/QRS/T wave boundaries (onset, peak, offset) for each beat. All 9 landmarks. Per-lead (12 leads). Gold-standard expert annotations."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "9 landmarks: p_onset, p_peak, p_offset, qrs_onset, r_peak, qrs_offset, t_onset, t_peak, t_offset. All landmarks present for every annotated beat."
+      conflicts:
+        - "r_peak convention: signed (consistent with QTDB, MITDB, INCART; conflicts with ISP abs)"
+        - "Missing P-wave → p_* landmarks set to -1; T-wave always present"
+      notes: "Primary delineation benchmark. 200 recs, 12-lead. Single patient per record. Per-lead delineation files."
+    r_peaks:
+      task: r_peak_detection
+      label_name: r_peaks (dict mapping lead → ndarray)
+      definition: "R-peak positions in sample indices. Signed convention. Extracted from per-lead WFDB annotation files (symbol N)."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "Signed (positive deflection maximum)"
+      conflicts:
+        - "Signed convention consistent with QTDB, MITDB, INCART"
+        - "Conflicts with ISP abs convention (46.5% of beats differ, 52ms median delta)"
+      notes: "r_peaks are extracted from the same per-lead annotation files as delineation."
+    beat_labels: null
+    rhythm:
+      task: rhythm_classification
+      label_name: rhythm (list of strings)
+      definition: "Global rhythm classification. 8 classes: SR, AF, AFL, VT, SVT, SB, ST, AVB."
+      granularity: per_record
+      supervision_level: Silver
+      quality: Clinical
+      ontology: "LUDB_RHYTHM (8 classes). Mapped from ludb.csv via RHYTHM_MAP."
+      conflicts:
+        - "Different ontology from MITDB_RHYTHM and CHAPMAN_SNOMED rhythm"
+        - "No crosswalk exists between LUDB_RHYTHM and other rhythm ontologies"
+      notes: "Silver quality — from clinical metadata, not dedicated expert rhythm annotation."
+    diagnosis:
+      task: diagnosis_classification (informational)
+      label_name: diagnosis (DiagnosisLabels dataclass)
+      definition: "Free-text diagnosis from .hea comments. No controlled vocabulary."
+      granularity: per_record
+      supervision_level: Weak
+      quality: Clinical
+      ontology: "LUDB_FREETEXT (free-form). source_system='LUDB_FREETEXT'."
+      conflicts:
+        - "Free-text format incompatible with SCP, SNOMED-CT, and binary MI ontologies"
+        - "No normalized_codes mapping; informational only"
+      notes: "Weak quality. Informational. Not used for supervised training."
+
+  qtdb:
+    supervision_type: delineation
+    delineation:
+      task: delineation (wave boundary regression — partial)
+      label_name: delineation (Delineation dataclass)
+      definition: "P/QRS/T wave boundaries for ~30 expert-selected beats per record. 2 independent expert annotators (.q1c, .q2c). t_onset ALWAYS -1 (not in QTDB format). P-wave presence varies."
+      granularity: per_beat (sparse: ~30 of ~1100 beats)
+      supervision_level: Gold
+      quality: Expert
+      ontology: "9 landmarks in dataclass, but t_onset always -1. Effective landmark set: [p_onset, p_peak, p_offset, qrs_onset, r_peak, qrs_offset, t_peak, t_offset]."
+      conflicts:
+        - "t_onset permanently missing — cannot train full 9-landmark model on QTDB alone"
+        - "Sparse delineation (~30 beats) vs dense ATR r_peaks (~1100 beats) — resolved via 150ms position matching"
+        - "2 experts may disagree; currently only expert=1 used"
+      notes: "Secondary delineation benchmark. 15-minute recordings. Only 28/105 have .atr beat annotations."
+    r_peaks:
+      task: r_peak_detection
+      label_name: r_peaks (dict mapping lead → ndarray)
+      definition: "R-peak positions from delineation (.q1c/.q2c) or full .atr annotations or .man fallback. Signed convention."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "Signed"
+      conflicts:
+        - "Signed convention consistent with LUDB, MITDB, INCART"
+        - "Multiple sources (delineation vs ATR vs MAN) may differ slightly"
+      notes: "r_peaks available from 3 sources: .q1c/.q2c (delineated), .atr (all beats), .man (QRS positions)."
+    beat_labels:
+      task: beat_classification (limited)
+      label_name: beat_annotations (BeatAnnotations dataclass)
+      definition: "Per-beat AHA7 classification. Minimal mapping: only N→0 (normal) and A→4 (aberrated) mapped; all other symbols → 5/Q (unknown)."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "AHA7 (7 classes: N, V, F, E, P, Q, O). 2 symbols mapped → 7; rest → Q."
+      conflicts:
+        - "Only 2 of 7 AHA7 classes are effectively populated (N and A); all others fall to Q"
+        - "AHA7 mapping differs from MITDB (16→7) and INCART (8→7)"
+      notes: "Beat labels available only for 28/105 recs with .atr annotations. Limited utility."
+    rhythm: null
+    diagnosis: null
+
+  mitdb:
+    supervision_type: beat
+    delineation: null
+    r_peaks:
+      task: r_peak_detection
+      label_name: r_peaks (dict mapping lead → ndarray)
+      definition: "R-peak positions from WFDB .atr annotations. Signed convention. ~219k peaks across 48 records."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "Signed (positive deflection maximum)"
+      conflicts:
+        - "Signed convention consistent with LUDB, QTDB, INCART"
+        - "Some recordings have inverted QRS complexes — r_peak may be in negative deflection"
+      notes: "De facto standard for R-peak detection evaluation. ~4,500 beats per 30-min recording."
+    beat_labels:
+      task: beat_classification
+      label_name: beat_annotations (BeatAnnotations dataclass)
+      definition: "Per-beat AHA7 classification. 16 native MIT symbols mapped to 7 AHA7 classes. All 7 classes populated."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "AHA7 (7 classes: N, V, F, E, P, Q, O). MIT16_TO_AHA7 mapping table."
+      conflicts:
+        - "AHA7 mapping differs from INCART (R→N vs native handling) and QTDB (only 2 classes populated)"
+        - "Different AHA7 mapping tables mean beat_classification eval is not directly comparable across MITDB/INCART/QTDB"
+      notes: "Gold standard beat classification benchmark. All 7 AHA7 classes present."
+    rhythm:
+      task: rhythm_classification
+      label_name: rhythm (list of strings)
+      definition: "Global rhythm per segment. 10 classes. Extracted from WFDB auxiliary notes."
+      granularity: per_segment (some records have multiple rhythm segments)
+      supervision_level: Gold
+      quality: Expert
+      ontology: "MITDB_RHYTHM (10 classes: N, AF, AFL, VT, SVT, B, T, P, BII, +). MISSB, PSE, TS excluded."
+      conflicts:
+        - "Different ontology from LUDB_RHYTHM (8 classes), CHAPMAN_RHYTHM (11 SNOMED codes), and PTB-XL (6 SCP codes)"
+        - "No ontology crosswalk exists across any rhythm schemas"
+      notes: "Gold standard rhythm labels. Per-segment (not per-record)."
+    diagnosis: null
+
+  incart:
+    supervision_type: beat
+    delineation: null
+    r_peaks:
+      task: r_peak_detection
+      label_name: r_peaks (dict mapping lead → ndarray)
+      definition: "R-peak positions from WFDB .atr annotations. Signed convention. ~2.1M peaks across 75 records."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "Signed"
+      conflicts:
+        - "Signed convention consistent with LUDB, QTDB, MITDB"
+      notes: "12-lead complement to MITDB. Largest R-peak count (2.1M)."
+    beat_labels:
+      task: beat_classification
+      label_name: beat_annotations (BeatAnnotations dataclass)
+      definition: "Per-beat AHA7 classification. 8 native INCART symbols mapped to 7 AHA7 classes."
+      granularity: per_beat
+      supervision_level: Gold
+      quality: Expert
+      ontology: "AHA7 (7 classes: N, V, F, E, P, Q, O). INCART_TO_AHA7 mapping table."
+      conflicts:
+        - "⚠ R→N mapping: RBBB beats are mapped to Normal (N), conflating RBBB with normal conduction"
+        - "No native F or E symbol equivalents — fusion beat handling differs from MITDB"
+        - "AHA7 mapping differs from MITDB and QTDB"
+      notes: "INCART-specific AHA7 mapping differs from MITDB. Cross-dataset eval requires awareness."
+    rhythm: null
+    diagnosis:
+      task: diagnosis_classification (informational)
+      label_name: diagnosis (DiagnosisLabels dataclass)
+      definition: "Free-text diagnosis from files-patients-diagnoses.txt. Single code per record. No normalized ontology."
+      granularity: per_record
+      supervision_level: Silver
+      quality: Clinical
+      ontology: "INCART free-text (raw diagnosis string). source_system='INCART'."
+      conflicts:
+        - "Free-text format incompatible with SCP (PTB-XL), SNOMED (Chapman), and binary (PTB)"
+      notes: "41 distinct diagnosis strings. Informational; not used for cross-dataset training."
+
+  ptb:
+    supervision_type: diagnosis
+    delineation: null
+    r_peaks: null
+    beat_labels: null
+    rhythm: null
+    diagnosis:
+      task: binary_diagnosis_classification
+      label_name: diagnosis (DiagnosisLabels dataclass)
+      definition: "Binary MI vs Healthy. Extracted from .hea 'Reason for admission' field. Only 'Myocardial infarction' and 'Healthy control' accepted."
+      granularity: per_record
+      supervision_level: Gold
+      quality: Expert
+      ontology: "PTB_BINARY (2 classes: Healthy, Myocardial Infarction). source_system='PTB_BINARY'."
+      conflicts:
+        - "Binary-only. No intermediate or non-MI pathology labels (discarded)"
+        - "Incompatible with SCP (PTB-XL) and SNOMED (Chapman) multilabel ontologies"
+        - "Multiple records per patient (longitudinal) — must split at patient level"
+      notes: "549 records, 290 patients. Many records with non-standard diagnoses silently return None."
+
+  isp:
+    supervision_type: delineation
+    delineation:
+      task: delineation (wave boundary regression)
+      label_name: delineation (Delineation dataclass)
+      definition: "P/QRS/T wave boundaries. Onset+offset annotated by wave type; peaks COMPUTED (not annotated) via maximum amplitude search within onset-offset window."
+      granularity: per_beat
+      supervision_level: Gold (wave boundaries) / Derived (peak positions)
+      quality: Derived peaks
+      ontology: "9 landmarks: p_onset, p_peak, p_offset, qrs_onset, r_peak, qrs_offset, t_onset, t_peak, t_offset."
+      conflicts:
+        - "Peaks are computed, not expert-annotated. Accuracy depends on onset-offset window quality."
+        - "P-peak and T-peak use abs convention (even in signed loader); R-peak uses abs or signed depending on loader"
+      notes: "Archived — foundation utility Low-Medium after ISP investigation series."
+    r_peaks:
+      task: r_peak_detection
+      label_name: r_peaks (dict mapping lead → ndarray)
+      definition: "R-peak positions. DUAL CONVENTION depending on loader: isp_loader uses abs (_find_peak = argmax(|signal|)), isp_signed_loader uses signed (_find_peak_signed = argmax(positive signal))."
+      granularity: per_beat
+      supervision_level: Derived
+      quality: Derived peaks
+      ontology: "Dual: abs (default loader) or signed (signed loader)"
+      conflicts:
+        - "⚠ CRITICAL: 46.5% of beats have abs ≠ signed R-peak position. Median delta = 52ms."
+        - "Abs convention conflicts with ALL other datasets (LUDB, QTDB, MITDB, INCART all use signed)"
+        - "Resolved by 10-channel multi-task head: ISP→r_peak_abs (ch9), others→r_peak_signed (ch4)"
+      notes: "Dataset identity routing: record_id prefix 'isp_' → r_peak_abs; else → r_peak_signed."
+    beat_labels: null
+    rhythm: null
+    diagnosis: null
+
+  cpsc2020:
+    supervision_type: heterogeneous
+    delineation: null
+    r_peaks: null
+    beat_labels: null
+    rhythm: null
+    diagnosis:
+      task: arrhythmia_diagnosis_classification
+      label_name: diagnosis (varies by sub-source)
+      definition: "Diagnosis labels from 6 heterogeneous sub-sources. Full convention inventory deferred to loader implementation."
+      granularity: per_record
+      supervision_level: Varies by sub-source
+      quality: Varies
+      ontology: "Heterogeneous — cpsc_2018, cpsc_2018_extra, georgia, ptb, ptb-xl, st_petersburg_incart each have independent ontologies."
+      conflicts: []
+      notes: "Heterogeneous wrapper. Not integrated. FM utility: Low-Medium. Reclassified to downstream_eval."
+
+  but_pdb:
+    supervision_type: morphology
+    delineation:
+      task: p_wave_delineation
+      label_name: delineation (Delineation dataclass)
+      definition: "P-wave specific annotations. Full convention audit deferred to loader implementation."
+      granularity: per_beat
+      supervision_level: Gold (expected)
+      quality: Expert
+      ontology: "P-wave + QRS. Full landmark set TBD."
+      conflicts: []
+      notes: "Exploratory. 50 records. Loader not implemented. Convention audit deferred."
+    r_peaks:
+      task: r_peak_detection
+      label_name: r_peaks (dict mapping lead → ndarray)
+      definition: "R-peak positions. Convention not yet verified (likely signed)."
+      granularity: per_beat
+      supervision_level: Gold (expected)
+      quality: Expert
+      ontology: "Signed (expected)"
+      conflicts: []
+      notes: "Convention not yet verified. Must audit before integration."
+    beat_labels: null
+    rhythm: null
+    diagnosis: null
+
+# ——————————————————————————————————————————————
+# Conflict Matrix
+# ——————————————————————————————————————————————
+conflicts:
+
+  r_peak_convention:
+    severity: CRITICAL
+    description: "ISP uses abs R-peak convention; all other datasets use signed. 46.5% of beats differ, median delta 52ms."
+    datasets_involved: [isp, ludb, qtdb, mitdb, incart]
+    resolution: "10-channel multi-task head (ch4=r_peak_signed, ch9=r_peak_abs). Dataset identity routing via record_id prefix."
+    status: resolved_in_code
+
+  qt_db_t_onset_missing:
+    severity: HIGH
+    description: "QTDB annotation format does not include T-wave onset. All t_onset values are -1."
+    datasets_involved: [qtdb]
+    resolution: "Mask t_onset=False in training. Cannot train full 9-landmark model on QTDB alone."
+    status: resolved_in_code
+
+  qt_db_delineation_sparsity:
+    severity: HIGH
+    description: "QTDB has delineation for only ~30 expert-selected beats per record vs ~1100 .atr r_peaks. 150ms position matching required."
+    datasets_involved: [qtdb]
+    resolution: "Position-based matching (150ms tolerance) in DelineationDataset._prepare_data()."
+    status: resolved_in_code
+
+  diagnosis_ontology_fragmentation:
+    severity: HIGH
+    description: "4 independent ontologies: SCP-ECG (PTB-XL), SNOMED-CT (Chapman), free-text (LUDB/INCART), binary (PTB). No crosswalk exists."
+    datasets_involved: [ptbxl, chapman, ludb, incart, ptb, cpsc2020]
+    resolution: "DiagnosisLabels.normalized_codes field reserved for future ontology mapping. Cross-dataset training not yet feasible."
+    status: unresolved
+
+  rhythm_ontology_fragmentation:
+    severity: HIGH
+    description: "4 independent rhythm schemas: MITDB_RHYTHM (10 classes), LUDB_RHYTHM (8 classes), CHAPMAN_SNOMED rhythm (11 codes), SCP rhythm (6 codes). No crosswalk exists."
+    datasets_involved: [mitdb, ludb, chapman, ptbxl]
+    resolution: "Each dataset uses its own rhythm ontology. Cross-dataset rhythm training requires ontology merging."
+    status: unresolved
+
+  beat_label_mapping_inconsistency:
+    severity: MEDIUM
+    description: "All beat-labeled datasets claim AHA7, but mapping tables differ: MITDB uses 16→7, INCART uses 8→7 (R→N conflates RBBB with normal), QTDB uses 2→7 (only N/A populated)."
+    datasets_involved: [mitdb, incart, qtdb]
+    resolution: "AHA7 symbol 5/Q acts as catch-all for unmapped classes. Cross-dataset eval requires per-dataset agnostic eval."
+    status: unresolved
