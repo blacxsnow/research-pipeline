@@ -1,1 +1,0 @@
-from src.evaluation.evaluation_registry import EVALUATION_REGISTRY, validate_evaluation_registry

@@ -1,5 +1,0 @@
-# This directory is a Syncthing folder marker.
-# Do not delete.
-
-folderID: go5jm-trdy6
-created: 2026-06-04T02:14:30+05:30

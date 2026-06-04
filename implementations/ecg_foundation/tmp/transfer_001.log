@@ -1,4 +1,0 @@
-  File "/home/workspace/nexus/assisted-projects/multi-ecg/scripts/audit_transfer_001.py", line 178
-    print("=" * 70, flush=True)
-    ^^^^^
-SyntaxError: expected 'except' or 'finally' block
