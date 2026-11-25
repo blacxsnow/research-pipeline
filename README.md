@@ -27,10 +27,6 @@ This platform supports multiple biomedical modalities: ECG, EEG, medical imaging
 | [docs/](docs/) | Platform documentation |
 | [tooling/](tooling/) | Automation scripts, validators, generators |
 
-## First Implementation
-
-The ECG foundation-model project lives at [implementations/ecg_foundation/](implementations/ecg_foundation/).
-
 ## Principles
 
 1. All conclusions require audit evidence.
